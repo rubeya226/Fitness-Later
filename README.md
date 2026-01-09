@@ -1,9 +1,9 @@
 # MacroHard-Teams
 
-Blake Thomas
-Sam Willard
-Aiden Rubey 
-Ben Draine
-Cristian Ceballos Cabrera
-Piper Winder
-Rose Farrens
+Blake Thomas<br>
+Sam Willard<br>
+Aiden Rubey<br>
+Ben Draine<br>
+Cristian Ceballos Cabrera<br>
+Piper Winder<br>
+Rose Farrens<br>
