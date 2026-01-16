@@ -1,0 +1,1 @@
+### This folder should contain static data such as workout descriptions and examples
