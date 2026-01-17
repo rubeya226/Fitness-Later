@@ -1,0 +1,3 @@
+# Add python packages here (after installing existing ones)
+# You can do this by running 'pip freeze > requirements.txt'
+# To install new packages from the list run 'pip install -r requirements.txt'
