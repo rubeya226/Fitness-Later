@@ -1,0 +1,24 @@
+@startuml UCD-02 Workout Planning
+
+left to right direction
+
+actor User
+
+rectangle "Workout Planning"{
+    usecase "Create Custom Workout" as UC1
+    usecase "Generate Workout" as UC2
+    usecase "Schedule Workout" as UC3
+    usecase "Send Notifications" as UC4
+}
+
+User --> UC1
+User --> UC2
+
+UC3 --> UC1 : Extend
+UC3 --> UC2 : Extend
+
+UC4 --> UC1 : Extend
+UC4 --> UC2 : Extend
+
+
+@enduml
