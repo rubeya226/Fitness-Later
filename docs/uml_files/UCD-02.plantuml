@@ -14,11 +14,10 @@ rectangle "Workout Planning"{
 User --> UC1
 User --> UC2
 
-UC3 --> UC1 : Extend
-UC3 --> UC2 : Extend
+UC1 <-- UC3 : Extend
+UC2 <-- UC3 : Extend
 
-UC4 --> UC1 : Extend
-UC4 --> UC2 : Extend
+UC4 --> UC3 : Extend
 
 
 @enduml
