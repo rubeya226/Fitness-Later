@@ -9,15 +9,24 @@ rectangle "Workout Planning"{
     usecase "Generate Workout" as UC2
     usecase "Schedule Workout" as UC3
     usecase "Send Notifications" as UC4
+    usecase "Edit Workout" as UC5
+    usecase "Delete Workout" as UC6
 }
 
 User --> UC1
-User --> UC2
-
+UC1 <-- UC2 : Extend
 UC1 <-- UC3 : Extend
-UC2 <-- UC3 : Extend
+UC1 <-- UC4 : Extend
 
-UC4 --> UC3 : Extend
+User --> UC5
+UC5 <-- UC6 : Extend
+UC5 <-- UC4 : Extend
+UC5 <-- UC3 : Extend
+UC5 <-- UC2 : Extend
+
+User --> UC6
+
+
 
 
 @enduml
