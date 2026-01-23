@@ -14,8 +14,8 @@ rectangle "Tracking"{
 }
 
 User --> UC1
-User --> UC2 
 User --> UC3 
+UC3 <-- UC2 : <<extend>>
 UC2 <-- UC4 : <<extend>>
 UC2 <-- UC5 : <<extend>>
 
