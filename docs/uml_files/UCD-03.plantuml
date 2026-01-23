@@ -1,0 +1,23 @@
+@startuml UCD-03 Workout Tracking
+
+left to right direction
+
+actor User
+
+rectangle "Tracking"{
+    usecase "Record Workout" as UC1
+    usecase "View Past Workouts" as UC2
+    usecase "View Tracking Report" as UC3
+    
+    usecase "Edit Past Workout" as UC4
+    usecase "Delete Past Workout" as UC5
+}
+
+User --> UC1
+User --> UC2 
+User --> UC3 
+UC2 <-- UC4 : <<extend>>
+UC2 <-- UC5 : <<extend>>
+
+
+@enduml
