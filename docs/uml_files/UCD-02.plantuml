@@ -14,15 +14,15 @@ rectangle "Workout Planning"{
 }
 
 User --> UC1
-UC1 <-- UC2 : Extend
-UC1 <-- UC3 : Extend
-UC1 <-- UC4 : Extend
+UC1 <-- UC2 : <<extended>>
+UC1 <-- UC3 : <<extended>>
+UC1 <-- UC4 : <<extended>>
 
 User --> UC5
-UC5 <-- UC6 : Extend
-UC5 <-- UC4 : Extend
-UC5 <-- UC3 : Extend
-UC5 <-- UC2 : Extend
+UC5 <-- UC6 : <<extended>>
+UC5 <-- UC4 : <<extended>>
+UC5 <-- UC3 : <<extended>>
+UC5 <-- UC2 : <<extended>>
 
 User --> UC6
 
