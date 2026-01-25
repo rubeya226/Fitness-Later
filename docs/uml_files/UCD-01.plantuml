@@ -17,12 +17,16 @@ usecase "Confirm Deletion" as confirm
 
 User --> create
 User --> profile
-create --> biometrics
+
+create --> biometrics : <<include>>
 profile --> settings
-settings --> edit
-settings --> delete
-edit --> update
-update --> save
-delete --> confirm
+
+settings --> edit : <<extend>>
+settings --> delete : <<extend>>
+
+edit .> update : <<include>>
+update .> save : <<include>>
+
+delete .> confirm : <<include>>
 
 @enduml
