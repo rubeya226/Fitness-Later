@@ -1,0 +1,33 @@
+@startuml UCD-05 User Interface
+
+left to right direction
+
+actor User
+
+rectangle "User Interface"{
+    usecase "Access Profile Selection Page" as UC1
+    usecase "View Homepage" as UC2
+    usecase "View Manage Workouts Page" as UC3
+    usecase "View Exercise Catalog" as UC4
+    usecase "View Account Settings" as UC5
+    
+    usecase "Navigate Using Navbar" as UC6
+
+}
+
+User --> UC1
+UC1 --> UC2 : <<include>>
+UC2 --> UC6 : <<include>>
+UC2 <-- UC6 : <<extend>>
+
+UC3 --> UC6 : <<include>>
+UC3 <-- UC6 : <<extend>>
+
+UC4 --> UC6 : <<include>>
+UC4 <-- UC6 : <<extend>>
+
+UC5 --> UC6 : <<include>>
+UC5 <-- UC6 : <<extend>>
+
+
+@enduml
