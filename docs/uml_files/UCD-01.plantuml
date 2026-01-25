@@ -1,0 +1,28 @@
+@startuml account_management
+left to right direction
+
+actor User
+
+rectangle "Account Management" {
+usecase "Create Account" as create
+usecase "Enter biometrics" as biometrics
+usecase "Select profile" as profile
+usecase "Account settings" as settings
+usecase "Edit Account" as edit
+usecase "Update workout plans, \n biometrics, and goals" as update
+usecase "Save Changes" as save
+usecase "Delete Account" as delete
+usecase "Confirm Deletion" as confirm
+}
+
+User --> create
+User --> profile
+create --> biometrics
+profile --> settings
+settings --> edit
+settings --> delete
+edit --> update
+update --> save
+delete --> confirm
+
+@enduml
