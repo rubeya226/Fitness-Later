@@ -1,0 +1,65 @@
+from components.workout_structures import workout, exercise, scheduled, notifications
+from dataclasses import asdict
+import json
+
+
+class Workouts:
+    def __init__(self, username='default', file_path=None):
+        self.workouts = []
+        self.count = 0
+        if file_path is None:
+            self.file_path = f'../data/{username}/workouts.json'
+        else:
+            self.file_path = file_path
+        self.next_id = 1
+        self.is_modified = False
+
+    def load(self):
+        try:
+            with open(self.file_path, 'r') as f:
+                data = json.load(f)
+                
+                self.count = data.count
+                self.next_id = data.next_id
+                
+                self.workouts = []
+                for load_workout in data.workouts:
+                    new_exercises = [exercise(**ex) for ex in load_workout.get('exercises', [])]
+
+                    new_schedule = None
+                    if load_workout.get('schedule'):
+                        new_schedule = scheduled(**load_workout['schedule'])
+
+                    new_notification = None
+                    if load_workout.get('notification'):
+                        new_notification = notifications(**load_workout['notification'])
+
+                    new_workout = workout(
+                        name = load_workout['name'],
+                        id = load_workout['id'],
+                        exercises = new_exercises,
+                        schedule = new_schedule,
+                        notification = new_notification
+                    )
+
+                    self.workouts.append(new_workout)
+            self.is_modified = False
+            return True
+        except Exception as e:
+            return False
+
+    def save(self):
+        try:
+            data = {
+                'next_id': self.next_id,
+                'count': self.count,
+                'workouts': [asdict(workout) for workout in self.workouts]
+            }
+
+            with open(self.file_path, 'w') as f:
+                json.dump(data, f, indent=2)
+
+            self.is_modified = False
+            return True
+        except Exception as e:
+            return False
