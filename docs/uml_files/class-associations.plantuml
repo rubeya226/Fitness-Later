@@ -1,0 +1,12 @@
+@startuml Class Associations
+
+class Planner
+class Catalog
+class Tracking
+class User
+
+Planner "1" -- "1" Catalog
+Planner "1" -- "1" Tracking
+
+
+@enduml

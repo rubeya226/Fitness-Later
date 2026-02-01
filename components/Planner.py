@@ -1,9 +1,9 @@
-from components.workout_structures import workout, exercise, scheduled, notifications
+from components.workout_structures import workout, planned_exercise, scheduled, notifications
 from dataclasses import asdict
 import json
 
 
-class Workouts:
+class Planner:
     def __init__(self, username='default', file_path=None):
         self.workouts = []
         self.count = 0
@@ -24,7 +24,7 @@ class Workouts:
                 
                 self.workouts = []
                 for load_workout in data.workouts:
-                    new_exercises = [exercise(**ex) for ex in load_workout.get('exercises', [])]
+                    new_exercises = [planned_exercise(**ex) for ex in load_workout.get('exercises', [])]
 
                     new_schedule = None
                     if load_workout.get('schedule'):

@@ -2,8 +2,9 @@ from dataclasses import dataclass, field
 from typing import Optional, List
 
 @dataclass
-class exercise:
+class planned_exercise:
     name: str
+    tags: List[str]
     sets: Optional[int]
     reps: Optional[int]
 
@@ -24,6 +25,7 @@ class notifications:
 class workout:
     name: str
     id: int = 0
-    exercises: List[exercise] = field(default_factory=list)
+    exercises: List[planned_exercise] = field(default_factory=list)
+    date_logged: Optional[str] = None
     schedule: Optional[scheduled] = None
     notification: Optional[notifications] = None
