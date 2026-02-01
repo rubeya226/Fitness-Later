@@ -1,9 +1,6 @@
 @startuml Class Associations
 
-class Planner
-class Catalog
-class Tracking
-class User
+!include class_declarations.plantuml
 
 Planner "1" -- "1" Catalog
 Planner "1" -- "1" Tracking
