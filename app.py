@@ -7,14 +7,25 @@ from components.Planner import Planner
 from components.Catalog import Catalog
 from pages.home_page import Home_page
 from pages.account_page import Account_Page
+from pages.catalog_page import Catalog_Page
 from components.User import User
 
 app = ck.CTk()
 app.geometry('900x600')
 app.title('MHT FitLater')
 account_to_load = 'default'
+catalog = Catalog()
+catalog.load_static()
 
 def main():
+    planner = Planner(username=account_to_load)
+    planner.load()
+
+    catalog.load_custom(username=account_to_load)
+
+    user = User(username=account_to_load)
+    user.load()
+
     tabview = ck.CTkTabview(app)
     tabview.pack(fill='both', expand=True)
 
@@ -23,17 +34,12 @@ def main():
     workouts_page_tab = tabview.add("Workouts")
     catalog_page_tab = tabview.add("Catalog")
 
-    planner = Planner(username=account_to_load)
-    catalog = Catalog(username=account_to_load)
-
-    user = User(username=account_to_load)
-    user.load()
     # Create tracker class
 
-    home_page = Home_page(home_page_tab)
+    home_page = Home_page(home_page_tab, planner.workouts)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
     #create workouts page
-    #create catalog page
+    catalog_page = Catalog_Page(catalog_page_tab, catalog.static_exercises, catalog.custom_exercises)
 
 
 

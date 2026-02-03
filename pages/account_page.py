@@ -1,6 +1,4 @@
 import customtkinter as ck
-from components.User import User
-
 
 class Account_Page:
     def __init__(self, page, name, username, goal):
