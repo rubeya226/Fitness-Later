@@ -8,7 +8,7 @@ class Planner:
         self.workouts = []
         self.count = 0
         if file_path is None:
-            self.file_path = f'../data/{username}/workouts.json'
+            self.file_path = f'./data/{username}/workouts.json'
         else:
             self.file_path = file_path
         self.next_id = 1
@@ -19,11 +19,11 @@ class Planner:
             with open(self.file_path, 'r') as f:
                 data = json.load(f)
                 
-                self.count = data.count
-                self.next_id = data.next_id
+                self.count = data['count']
+                self.next_id = data['next_id']
                 
                 self.workouts = []
-                for load_workout in data.workouts:
+                for load_workout in data['workouts']:
                     new_exercises = [planned_exercise(**ex) for ex in load_workout.get('exercises', [])]
 
                     new_schedule = None
@@ -38,6 +38,7 @@ class Planner:
                         name = load_workout['name'],
                         id = load_workout['id'],
                         exercises = new_exercises,
+                        date_logged = load_workout['date_logged'],
                         schedule = new_schedule,
                         notification = new_notification
                     )

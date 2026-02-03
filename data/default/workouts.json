@@ -1,5 +1,50 @@
 {
-    "next_id": 1,
-    "count": 0,
-    "workouts": []
+  "next_id": 5,
+  "count": 3,
+  "workouts": [
+    {
+      "name": "Upper Body Strength",
+      "id": 1,
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "tags": ["chest", "compound"],
+          "sets": 4,
+          "reps": 8
+        },
+        {
+          "name": "Pull-ups",
+          "tags": ["back", "bodyweight"],
+          "sets": 3,
+          "reps": 10
+        }
+      ],
+      "date_logged": "2026-02-02",
+      "schedule": {
+        "days_of_week": "Monday,Wednesday,Friday",
+        "time": "18:00",
+        "is_recurring": true,
+        "is_active": true
+      },
+      "notification": {
+        "enabled": true,
+        "minutes_before": 30
+      }
+    },
+    {
+      "name": "Leg Day",
+      "id": 2,
+      "exercises": [
+        {
+          "name": "Squats",
+          "tags": ["legs", "compound"],
+          "sets": 5,
+          "reps": 5
+        }
+      ],
+      "date_logged": null,
+      "schedule": null,
+      "notification": null
+    }
+  ]
 }

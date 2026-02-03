@@ -3,10 +3,47 @@
 
 import customtkinter as ck
 from pathlib import Path
+from components.Planner import Planner
+from components.Catalog import Catalog
+from pages.home_page import Home_page
+from pages.account_page import Account_Page
+from pages.catalog_page import Catalog_Page
+from pages.workouts_page import Workouts_Page
+from components.User import User
 
 app = ck.CTk()
 app.geometry('900x600')
 app.title('MHT FitLater')
+account_to_load = 'default'
+catalog = Catalog()
+catalog.load_static()
+
+def main():
+    planner = Planner(username=account_to_load)
+    planner.load()
+
+    catalog.load_custom(username=account_to_load)
+
+    user = User(username=account_to_load)
+    user.load()
+
+    # Create tracker class
+
+    tabview = ck.CTkTabview(app)
+    tabview.pack(fill='both', expand=True)
+
+    home_page_tab = tabview.add("Home")
+    account_page_tab = tabview.add("Account")
+    workouts_page_tab = tabview.add("Workouts")
+    catalog_page_tab = tabview.add("Catalog")
+
+    home_page = Home_page(home_page_tab, planner.workouts)
+    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
+    workouts_page = Workouts_Page(workouts_page_tab, planner.workouts)
+    catalog_page = Catalog_Page(catalog_page_tab, catalog.static_exercises, catalog.custom_exercises)
+
+
+
 
 accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()]
 
@@ -16,10 +53,8 @@ start_frame.pack(fill='both', expand=True)
 start_label = ck.CTkLabel(start_frame, text='Select User')
 start_label.pack(padx=20, pady=20)
 
-account_to_load = ''
 def option_menu_callback(choice):
     account_to_load = choice
-    print(account_to_load)
 
 drop_down_menu = ck.CTkOptionMenu(start_frame, values=accounts, command=option_menu_callback)
 drop_down_menu.set('default')
@@ -27,6 +62,7 @@ drop_down_menu.pack(padx=20,pady=20)
 
 def start_load_button_event():
     start_frame.destroy()
+    main()
 start_load_button = ck.CTkButton(start_frame, text='Load User', command=start_load_button_event)
 start_load_button.pack(padx=20, pady=20)
 
