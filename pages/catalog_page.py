@@ -4,38 +4,28 @@ class Catalog_Page:
     def __init__(self, page, static, custom):
         self.main_frame = ck.CTkScrollableFrame(page)
         self.main_frame.pack(fill='both', expand=True)
-        self.exercises = []
 
-        for i, e in enumerate(static):
-            row = i//3
-            col = i%3
+        self.main_frame.grid_columnconfigure((0,1,2), weight=1)
 
-            frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
-            frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
+        self.create_exercise_widgets(static+custom)
 
-            name = ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold'))
-            name.pack(anchor='w', padx=5)
-
-            tags = '('+','.join(e.tags)+')'
-            tag = ck.CTkLabel(frame, text=tags, justify='left')
-            tag.pack(anchor='w', padx=5)
-                
-            desc = ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc)
-            desc.pack(anchor='w', padx=5)
-        
-        for i, e in enumerate(custom):
-            row = i//3
-            col = i%3
+    def create_exercise_widgets(self, list):
+        for i, e in enumerate(list):
+            row = i // 3
+            col = i % 3
 
             frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
             frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
 
-            name = ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold'))
-            name.pack(anchor='w', padx=5)
+            frame.grid_propagate(False)
 
-            tags = '('+','.join(e.tags)+')'
-            tag = ck.CTkLabel(frame, text=tags, justify='left')
-            tag.pack(anchor='w', padx=5)
-                
-            desc = ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc)
-            desc.pack(anchor='w', padx=5)
+            ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+
+            ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
+
+            ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+
+
+
+
+    
