@@ -8,6 +8,7 @@ from components.Catalog import Catalog
 from pages.home_page import Home_page
 from pages.account_page import Account_Page
 from pages.catalog_page import Catalog_Page
+from pages.workouts_page import Workouts_Page
 from components.User import User
 
 app = ck.CTk()
@@ -26,6 +27,8 @@ def main():
     user = User(username=account_to_load)
     user.load()
 
+    # Create tracker class
+
     tabview = ck.CTkTabview(app)
     tabview.pack(fill='both', expand=True)
 
@@ -34,11 +37,9 @@ def main():
     workouts_page_tab = tabview.add("Workouts")
     catalog_page_tab = tabview.add("Catalog")
 
-    # Create tracker class
-
     home_page = Home_page(home_page_tab, planner.workouts)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
-    #create workouts page
+    workouts_page = Workouts_Page(workouts_page_tab, planner.workouts)
     catalog_page = Catalog_Page(catalog_page_tab, catalog.static_exercises, catalog.custom_exercises)
 
 

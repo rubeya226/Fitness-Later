@@ -38,6 +38,7 @@ class Planner:
                         name = load_workout['name'],
                         id = load_workout['id'],
                         exercises = new_exercises,
+                        date_logged = load_workout['date_logged'],
                         schedule = new_schedule,
                         notification = new_notification
                     )
