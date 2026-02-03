@@ -5,28 +5,33 @@ import customtkinter as ck
 from pathlib import Path
 from components.Planner import Planner
 from components.Catalog import Catalog
-from pages.home_page import create_home_page
+from pages.home_page import Home_page
+from pages.account_page import Account_Page
+from components.User import User
 
 app = ck.CTk()
 app.geometry('900x600')
 app.title('MHT FitLater')
-account_to_load = ''
+account_to_load = 'default'
 
 def main():
     tabview = ck.CTkTabview(app)
     tabview.pack(fill='both', expand=True)
 
-    home_page = tabview.add("Home")
-    account_page = tabview.add("Account")
-    workouts_page = tabview.add("Workouts")
-    catalog_page = tabview.add("Catalog")
+    home_page_tab = tabview.add("Home")
+    account_page_tab = tabview.add("Account")
+    workouts_page_tab = tabview.add("Workouts")
+    catalog_page_tab = tabview.add("Catalog")
 
-    planner = Planner(account_to_load)
-    catalog = Catalog(account_to_load)
+    planner = Planner(username=account_to_load)
+    catalog = Catalog(username=account_to_load)
+
+    user = User(username=account_to_load)
+    user.load()
     # Create tracker class
 
-    create_home_page(home_page)
-    #create account page
+    home_page = Home_page(home_page_tab)
+    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
     #create workouts page
     #create catalog page
 

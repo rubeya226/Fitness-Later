@@ -5,7 +5,7 @@ import json
 class Catalog:
     def __init__(self, username='default', file_path=None):
         if file_path is None:
-            self.file_path = f'../data/{username}/dynamic.json'
+            self.file_path = f'./data/{username}/dynamic.json'
         else:
             self.file_path = file_path
         self.total_exercises = 0
