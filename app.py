@@ -10,21 +10,23 @@ from pages.account_page import Account_Page
 from pages.catalog_page import Catalog_Page
 from pages.workouts_page import Workouts_Page
 from components.User import User
+from pages.profile_create_topwindow import Profile_Creation
 
 app = ck.CTk()
 app.geometry('900x600')
 app.title('MHT FitLater')
-account_to_load = 'default'
+account_to_load = {'value': "default"}
 catalog = Catalog()
 catalog.load_static()
 
 def main():
-    planner = Planner(username=account_to_load)
+    print(account_to_load['value'])
+    planner = Planner(username=account_to_load['value'])
     planner.load()
 
-    catalog.load_custom(username=account_to_load)
+    catalog.load_custom(username=account_to_load['value'])
 
-    user = User(username=account_to_load)
+    user = User(username=account_to_load['value'])
     user.load()
 
     # Create tracker class
@@ -45,7 +47,7 @@ def main():
 
 
 
-accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()]
+accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()] + ['Create New Profile']
 
 start_frame = ck.CTkFrame(master=app, width=900, height=600)
 start_frame.pack(fill='both', expand=True)
@@ -54,15 +56,22 @@ start_label = ck.CTkLabel(start_frame, text='Select User')
 start_label.pack(padx=20, pady=20)
 
 def option_menu_callback(choice):
-    account_to_load = choice
+    global account_to_load 
+    account_to_load['value'] = choice
 
 drop_down_menu = ck.CTkOptionMenu(start_frame, values=accounts, command=option_menu_callback)
 drop_down_menu.set('default')
 drop_down_menu.pack(padx=20,pady=20)
 
 def start_load_button_event():
-    start_frame.destroy()
-    main()
+    global account_to_load
+    if account_to_load['value'] == 'Create New Profile':
+        top_window = Profile_Creation(callback_func=main, destroy_frame=start_frame, account=account_to_load)
+        top_window.grab_set()
+
+    else:
+        start_frame.destroy()
+        main()
 start_load_button = ck.CTkButton(start_frame, text='Load User', command=start_load_button_event)
 start_load_button.pack(padx=20, pady=20)
 
