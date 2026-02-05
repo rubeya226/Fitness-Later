@@ -13,10 +13,13 @@ class Catalog_Page:
         self.search_button = ck.CTkButton(self.filter_bar, text="Search", command=self.search)
         self.search_button.pack(side='left', padx=10)
 
-        values = ['All','Arms', 'Chest', 'Core', 'Legs', 'Cardio']
+        values = ['All','Arms', 'Chest', 'Core', 'Legs', 'Cardio', 'Custom']
         self.filer_tags = ck.CTkOptionMenu(self.filter_bar, values=values, command=self.filter_search)
         self.filer_tags.pack(side='left', padx=10)
         self.filer_tags.set('All')
+
+        self.custom_button = ck.CTkButton(self.filter_bar, text='Add Exercise', command=self.create_custom)
+        self.custom_button.pack(side='right', padx=10)
 
         self.main_frame = ck.CTkScrollableFrame(page)
         self.main_frame.pack(fill='both', expand=True)
@@ -50,6 +53,24 @@ class Catalog_Page:
         if tag == 'All':
             self.unrender_list()
             self.create_exercise_widgets()
+        elif tag == 'Custom':
+            self.unrender_list()
+            i = 0
+            for e in self.list:
+                if e.custom:
+                    row = i // 3
+                    col = i % 3
+                    frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
+                    frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
+
+                    frame.grid_propagate(False)
+
+                    ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+
+                    ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
+
+                    ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                    i += 1
         else:
             self.unrender_list()
             i = 0
@@ -90,7 +111,7 @@ class Catalog_Page:
                 i += 1
 
 
-
-
+    def create_custom(self):
+        pass
 
     
