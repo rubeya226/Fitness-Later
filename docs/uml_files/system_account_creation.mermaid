@@ -1,0 +1,9 @@
+flowchart TD
+    A[User Clicks Create Account] -->B[Open Creation Dialog Box]
+    B --> C[User Enters Info]
+    C --> D{Is Username Unique}
+    D -->|Yes| F[Create Account Folder]
+    F --> H[Create account Files]
+    H --> G[Load Profile]
+    D -->|No| I[Send Error Message]
+    I --> C
