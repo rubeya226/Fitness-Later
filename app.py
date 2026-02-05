@@ -20,7 +20,6 @@ catalog = Catalog()
 catalog.load_static()
 
 def main():
-    print(account_to_load['value'])
     planner = Planner(username=account_to_load['value'])
     planner.load()
 
