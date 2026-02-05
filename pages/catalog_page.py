@@ -10,6 +10,8 @@ class Catalog_Page:
 
         self.search_box = ck.CTkEntry(self.filter_bar, placeholder_text='Search...')
         self.search_box.pack(side='left', padx=10)
+        self.search_button = ck.CTkButton(self.filter_bar, text="Search", command=self.search)
+        self.search_button.pack(side='left', padx=10)
 
         values = ['All','Arms', 'Chest', 'Core', 'Legs', 'Cardio']
         self.filer_tags = ck.CTkOptionMenu(self.filter_bar, values=values, command=self.filter_search)
@@ -46,6 +48,7 @@ class Catalog_Page:
 
     def filter_search(self, tag):
         if tag == 'All':
+            self.unrender_list()
             self.create_exercise_widgets()
         else:
             self.unrender_list()
@@ -65,6 +68,26 @@ class Catalog_Page:
 
                     ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
                     i += 1
+    
+    def search(self):
+        self.unrender_list()
+        string = self.search_box.get().strip()
+        i = 0
+        for e in self.list:
+            if string.lower() in e.name.lower():
+                row = i // 3
+                col = i % 3
+                frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
+                frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
+
+                frame.grid_propagate(False)
+
+                ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+
+                ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
+
+                ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                i += 1
 
 
 
