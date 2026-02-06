@@ -9,6 +9,7 @@ class Catalog:
         self.static_count = 0
         self.custom_exercises = []
         self.custom_count = 0
+        self.file_path = './data/default/dynamic.json'
 
     def load_static(self):
         try:
@@ -55,11 +56,28 @@ class Catalog:
         except Exception as e:
             return False
 
-    def search_by_name(name):
-        return
-    
-    def filter_by_tag(tags):
-        return
+    def create_custom_exercise(self, name, tags, desc):
+        for e in self.custom_exercises:
+            if (e.name.lower() ==  name.lower()):
+                return False
+        e = raw_exercise(
+            name=name, 
+            tags=tags, 
+            desc=desc, 
+            custom=True)
 
-    def save_custom(arr):
-        return
+        self.custom_exercises.append(e)
+        return self.save_custom()
+
+    def save_custom(self):
+        try:
+            e = {
+                'exercises': [asdict(e) for e in self.custom_exercises]
+            }
+
+            with open(self.file_path, 'w') as f:
+                json.dump(e, f, indent=2)
+            return True
+        except Exception as e:
+            print(e)
+            return False

@@ -1,3 +1,14 @@
 {
-    "exercises":[]
+  "exercises": [
+    {
+      "name": "test",
+      "tags": [
+        "Arms",
+        "Chest",
+        "Core"
+      ],
+      "desc": "desc",
+      "custom": true
+    }
+  ]
 }

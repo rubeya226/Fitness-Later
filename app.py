@@ -20,6 +20,8 @@ catalog = Catalog()
 catalog.load_static()
 
 def main():
+    global catalog
+    global account_to_load
     planner = Planner(username=account_to_load['value'])
     planner.load()
 
@@ -41,7 +43,7 @@ def main():
     home_page = Home_page(home_page_tab, planner.workouts)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
     workouts_page = Workouts_Page(workouts_page_tab, planner.workouts)
-    catalog_page = Catalog_Page(catalog_page_tab, catalog.static_exercises, catalog.custom_exercises)
+    catalog_page = Catalog_Page(catalog_page_tab, catalog)
 
 
 
