@@ -85,3 +85,49 @@ class Planner:
                 w_list.append(w)
 
         return sorted(w_list, key=days_until)
+    
+    def add_workout(self, name, exercises, days, time, recurring):
+        try:
+            if days and time and recurring:
+                s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
+                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=s)
+            w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+            self.next_id += 1
+            self.workouts.append(w)
+            self.count += 1
+            self.save()
+            self.is_modified = False
+            return True
+        except Exception as e:
+            print(e)
+            return False
+        
+    def replace_workout(self, name, id, exercises, days, time, recurring):
+        try:
+            w = None
+            if days and time and recurring:
+                s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
+                w = workout(name=name, id=id, exercises=exercises, schedule=s)
+            w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+            
+            for i, w_c in enumerate(self.workouts):
+                if w_c.id == id:
+                    self.workouts[i] = w
+
+            self.save()
+            self.is_modified = False
+            return True
+        except Exception as e:
+            return False
+        
+    def delete_workout(self, id):
+        try:
+            for i,w in enumerate(self.workouts):
+                if w.id == id:
+                    self.workouts.pop(i)
+                    break
+            self.save()
+            self.is_modified = False
+            return True
+        except Exception as e:  
+            return False

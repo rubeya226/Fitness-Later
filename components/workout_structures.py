@@ -29,3 +29,4 @@ class workout:
     date_logged: Optional[str] = None
     schedule: Optional[scheduled] = None
     notification: Optional[notifications] = None
+    logged_workouts: Optional[List[List[planned_exercise]]] = field(default_factory=list)

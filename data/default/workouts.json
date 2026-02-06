@@ -1,6 +1,6 @@
 {
-  "next_id": 5,
-  "count": 3,
+  "next_id": 7,
+  "count": 5,
   "workouts": [
     {
       "name": "Upper Body Strength",
@@ -8,13 +8,17 @@
       "exercises": [
         {
           "name": "Bench Press",
-          "tags": ["chest", "compound"],
+          "tags": [
+            "chest"
+          ],
           "sets": 4,
           "reps": 8
         },
         {
           "name": "Pull-ups",
-          "tags": ["back", "bodyweight"],
+          "tags": [
+            "arms"
+          ],
           "sets": 3,
           "reps": 10
         }
@@ -29,7 +33,8 @@
       "notification": {
         "enabled": true,
         "minutes_before": 30
-      }
+      },
+      "logged_workouts": []
     },
     {
       "name": "Leg Day",
@@ -37,14 +42,17 @@
       "exercises": [
         {
           "name": "Squats",
-          "tags": ["legs", "compound"],
+          "tags": [
+            "legs"
+          ],
           "sets": 5,
           "reps": 5
         }
       ],
       "date_logged": null,
       "schedule": null,
-      "notification": null
+      "notification": null,
+      "logged_workouts": []
     }
   ]
 }
