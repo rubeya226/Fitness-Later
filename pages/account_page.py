@@ -1,7 +1,10 @@
 import customtkinter as ck
 
 class Account_Page:
-    def __init__(self, page, name, username, goal):
+    def __init__(self, page, name, username, goal, planner):
+        self.planner = planner
+        self.list = planner.workouts
+
         self.main_frame = ck.CTkFrame(page)
         self.main_frame.pack(fill='both', expand=True)
         self.main_frame.rowconfigure(0, weight=1)
@@ -25,3 +28,25 @@ class Account_Page:
 
         self.workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.workouts_frame.grid(row=0, column=1, sticky='nsew', padx=10, pady=10)
+
+        self.create_workout_widgets()
+
+    def refresh_list(self):
+        self.list = self.planner.workouts
+
+    def create_workout_widgets(self):
+        self.refresh_list()
+        for w in self.planner.get_workouts_in_order():
+            if w.date_logged is None:
+                frame = ck.CTkFrame(self.workouts_frame)
+                frame.pack(fill='x',pady=10)
+
+                frame.grid_propagate(False)
+
+                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=10)
+
+                for e in w.exercises:
+                    ck.CTkLabel(frame, text=e.name).pack(anchor='w', padx=10)
+
+                if w.schedule:
+                   ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)

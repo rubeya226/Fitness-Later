@@ -19,7 +19,7 @@
           "reps": 10
         }
       ],
-      "date_logged": "2026-02-02",
+      "date_logged": null,
       "schedule": {
         "days_of_week": "Monday,Wednesday,Friday",
         "time": "18:00",

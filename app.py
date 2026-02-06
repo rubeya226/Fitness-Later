@@ -40,8 +40,8 @@ def main():
     workouts_page_tab = tabview.add("Workouts")
     catalog_page_tab = tabview.add("Catalog")
 
-    home_page = Home_page(home_page_tab, planner.workouts)
-    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal)
+    home_page = Home_page(home_page_tab, planner)
+    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner)
     workouts_page = Workouts_Page(workouts_page_tab, planner.workouts)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)
 

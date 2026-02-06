@@ -1,6 +1,7 @@
 from components.workout_structures import workout, planned_exercise, scheduled, notifications
 from dataclasses import asdict
 import json
+from datetime import datetime
 
 
 class Planner:
@@ -64,3 +65,23 @@ class Planner:
             return True
         except Exception as e:
             return False
+        
+    def get_workouts_in_order(self):
+        days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+        index = datetime.now().weekday()
+
+        def days_until(w):
+            min_dist = float('inf')
+
+            for i, day in enumerate(days):
+                if day.lower() in w.schedule.days_of_week.lower():
+                    distance = (i - index) %7
+                    min_dist = min(min_dist, distance)
+            return min_dist if min_dist != float('inf') else 999
+        
+        w_list = []
+        for w in self.workouts:
+            if w.schedule:
+                w_list.append(w)
+
+        return sorted(w_list, key=days_until)
