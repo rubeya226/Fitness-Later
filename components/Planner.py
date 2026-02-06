@@ -65,11 +65,13 @@ class Planner:
             return True
         except Exception as e:
             return False
-        
+
+    # returns workouts in order from closet to current day to farthest
     def get_workouts_in_order(self):
         days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-        index = datetime.now().weekday()
+        index = datetime.now().weekday() # current day
 
+        # calc distance from today
         def days_until(w):
             min_dist = float('inf')
 
@@ -79,6 +81,7 @@ class Planner:
                     min_dist = min(min_dist, distance)
             return min_dist if min_dist != float('inf') else 999
         
+        # order list
         w_list = []
         for w in self.workouts:
             if w.schedule:
@@ -88,6 +91,8 @@ class Planner:
     
     def add_workout(self, name, exercises, days, time, recurring):
         try:
+            w = None
+            # if scheduling is provided add it
             if days and time and recurring:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=self.next_id, exercises=exercises, schedule=s)
@@ -105,11 +110,13 @@ class Planner:
     def replace_workout(self, name, id, exercises, days, time, recurring):
         try:
             w = None
+            # if scheduling is provided add it
             if days and time and recurring:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=id, exercises=exercises, schedule=s)
             w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
             
+            # find and replace workout
             for i, w_c in enumerate(self.workouts):
                 if w_c.id == id:
                     self.workouts[i] = w
@@ -122,6 +129,7 @@ class Planner:
         
     def delete_workout(self, id):
         try:
+            # find and delete workout
             for i,w in enumerate(self.workouts):
                 if w.id == id:
                     self.workouts.pop(i)

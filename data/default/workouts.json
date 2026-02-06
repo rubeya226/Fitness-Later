@@ -43,16 +43,16 @@
         {
           "name": "Squats",
           "tags": [
-            "legs"
+            "Legs"
           ],
-          "sets": 5,
-          "reps": 5
+          "sets": null,
+          "reps": null
         }
       ],
       "date_logged": null,
       "schedule": null,
       "notification": null,
-      "logged_workouts": []
+      "logged_workouts": null
     }
   ]
 }

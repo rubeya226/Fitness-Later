@@ -4,8 +4,10 @@ from CTkMessagebox import CTkMessagebox
 
 class Workouts_Page:
     def __init__(self, page, planner):
+        # pointer to planner 
         self.planner = planner
         
+        # divide page into two sections
         self.main_frame = ck.CTkFrame(page)
         self.main_frame.pack(fill='both', expand=True)
         self.main_frame.rowconfigure(0, weight=1)
@@ -34,6 +36,7 @@ class Workouts_Page:
 
                 ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
 
+                # lambda functions to pass the given workout object to the functions
                 ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
                 ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
                 ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
@@ -43,12 +46,13 @@ class Workouts_Page:
                 frame.pack(fill='x', padx=5, pady=5)
 
                 ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
-
+                # lambda functions to pass the given workout object to the functions
                 ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
                 ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
                 ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
-    def edit_workout(self, w):
+    def edit_workout(self, w): # WILL BECOME OWN CLASS AT SOME POINT
+        # create top window
         window = ck.CTkToplevel()
         window.geometry('900x450')
         window.title('Edit Workout')
@@ -60,6 +64,7 @@ class Workouts_Page:
         name_label = ck.CTkLabel(name_frame, text='Workout Name:', font=('Arial', 16, 'bold'))
         name_label.pack(side='left', padx=10)
 
+        # allow access to it when needed
         self.name = ck.CTkEntry(name_frame)
         self.name.insert(0, w.name)
         self.name.pack(side='left', padx=10)
@@ -70,7 +75,7 @@ class Workouts_Page:
         exercises_label = ck.CTkLabel(exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
         exercises_label.pack(side='left', padx=10)
 
-        exercises_entries = []
+        exercises_entries = [] # array of tuples with name entry and array of check boxes
         for e in w.exercises:
             frame = ck.CTkFrame(exercises_frame)
             frame.pack(fill='x')
@@ -85,7 +90,9 @@ class Workouts_Page:
             tags_frame = ck.CTkFrame(frame)
             tags_frame.pack(side='left')
 
+            # display all check boxes
             for i, option in enumerate(options):
+                # if the exercises all ready has tags set them
                 initial_value = 'on' if option.lower() in [t.lower() for t in e.tags] else 'off'
                 var = ck.StringVar(value=initial_value)
                 checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
@@ -97,7 +104,7 @@ class Workouts_Page:
             remove_button = ck.CTkButton(frame, text='Remove', command=frame.destroy)
             remove_button.pack(side='right')
 
-        def add_e():
+        def add_e(): # same as above but called by add button
             frame = ck.CTkFrame(exercises_frame)
             frame.pack(fill='x')
 
@@ -130,6 +137,7 @@ class Workouts_Page:
         scheduling_label = ck.CTkLabel(scheduling_frame, text='Schedule:', font=('Arial', 16, 'bold'))
         scheduling_label.pack(side='left', padx=10)
 
+        # check workout for existing scheduling and display values
         is_recurring = ck.StringVar(value='on' if w.schedule and w.schedule.is_recurring else 'off')
         def render_scheduling():
             if scheduling_var.get() == 'on':
@@ -174,7 +182,7 @@ class Workouts_Page:
                     self.recurring_frame.destroy()
                     self.recurring_frame = None
 
-
+        # TODO: need to check value of current workout
         scheduling_var = ck.StringVar(value='off')
         scheduling_checkbox = ck.CTkCheckBox(scheduling_frame, text="Scheduling Toggle", command=render_scheduling, variable=scheduling_var, onvalue='on', offvalue='off')
         scheduling_checkbox.pack(side='right', padx=10)
@@ -184,12 +192,14 @@ class Workouts_Page:
         buttons_frame.pack(fill='x', padx=10, pady=10)
 
         def save():
+            # get all values
             name = self.name.get().strip()
             days = None
             time = None
             recurring = None
             exercises = []
 
+            # set scheduling if on
             if scheduling_var.get() == 'on':
                 days = self.days_of_week_entry.get().strip()
                 time = self.time_entry.get().strip()
@@ -198,6 +208,7 @@ class Workouts_Page:
                 else:
                     recurring = False
             
+            # get all selected check boxes for a given exercises
             def get_checkboxes(vars):
                 selected = []
                 for i, var in enumerate(vars):
@@ -205,6 +216,7 @@ class Workouts_Page:
                         selected.append(options[i])
                 return selected
 
+            # unpack exercise name and checkboxes and create exercises object
             for n, v in exercises_entries:
                 if n.get().strip():
                     p = planned_exercise(
@@ -214,7 +226,9 @@ class Workouts_Page:
                         reps=None
                     )
                     exercises.append(p)
+
             if self.planner.replace_workout(name, w.id, exercises, days, time, recurring):
+                # if saved clear window and rerender workouts
                 window.destroy()
                 self.remove_widgets()
                 self.create_widgets()
@@ -228,15 +242,12 @@ class Workouts_Page:
         cancel_button.pack(side='right')
 
 
-
-
-
-
     def log_workout(self, w):
         pass
 
     def delete_workout(self, w):
         if self.planner.delete_workout(w.id):
+            # if deleted update current list
             self.remove_widgets()
             self.create_widgets()
         else:

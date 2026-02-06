@@ -57,20 +57,24 @@ class Catalog:
             return False
 
     def create_custom_exercise(self, name, tags, desc):
+        # ensure that name is not currently being used
         for e in self.custom_exercises:
             if (e.name.lower() ==  name.lower()):
                 return False
+        
         e = raw_exercise(
             name=name, 
             tags=tags, 
             desc=desc, 
             custom=True)
 
+        # add and save, passing error from save if needed
         self.custom_exercises.append(e)
         return self.save_custom()
 
     def save_custom(self):
         try:
+            # put list into json format
             e = {
                 'exercises': [asdict(e) for e in self.custom_exercises]
             }

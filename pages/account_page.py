@@ -2,15 +2,18 @@ import customtkinter as ck
 
 class Account_Page:
     def __init__(self, page, name, username, goal, planner):
+        # pointer to Planner class
         self.planner = planner
         self.list = planner.workouts
 
+        # home frame with grid set up to divide page into sections
         self.main_frame = ck.CTkFrame(page)
         self.main_frame.pack(fill='both', expand=True)
         self.main_frame.rowconfigure(0, weight=1)
         self.main_frame.columnconfigure(0, weight=2, uniform='cols')
         self.main_frame.columnconfigure(1, weight=1, uniform='cols')
 
+        # frame for holding all user info
         self.info_frame = ck.CTkFrame(self.main_frame)
         self.info_frame.grid(row=0, column=0, sticky='nsew', padx=10, pady=10)
 
@@ -26,6 +29,7 @@ class Account_Page:
         self.goal = ck.CTkLabel(self.info_frame, justify='left', wraplength=300, text=goal)
         self.goal.pack(anchor='w', padx=20, pady=0)
 
+        # frame to hold up coming workouts
         self.workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.workouts_frame.grid(row=0, column=1, sticky='nsew', padx=10, pady=10)
 
@@ -39,6 +43,7 @@ class Account_Page:
 
     def create_workout_widgets(self):
         self.refresh_list()
+        # create widgets based off returned list
         for w in self.planner.get_workouts_in_order():
             if w.date_logged is None:
                 frame = ck.CTkFrame(self.workouts_frame)
@@ -48,8 +53,10 @@ class Account_Page:
 
                 ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=10)
 
+                # display name of all exercises
                 for e in w.exercises:
                     ck.CTkLabel(frame, text=e.name).pack(anchor='w', padx=10)
 
+                # display schedule if it exists
                 if w.schedule:
                    ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)
