@@ -183,9 +183,10 @@ class Workouts_Page:
                     self.recurring_frame = None
 
         # TODO: need to check value of current workout
-        scheduling_var = ck.StringVar(value='off')
+        scheduling_var = ck.StringVar(value='on' if w.schedule else 'off')
         scheduling_checkbox = ck.CTkCheckBox(scheduling_frame, text="Scheduling Toggle", command=render_scheduling, variable=scheduling_var, onvalue='on', offvalue='off')
         scheduling_checkbox.pack(side='right', padx=10)
+        render_scheduling()
 
 
         buttons_frame = ck.CTkFrame(window)
