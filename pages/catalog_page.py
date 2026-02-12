@@ -52,7 +52,7 @@ class Catalog_Page:
             # allow it to grow with window
             frame.grid_propagate(False)
 
-            ck.CTkLabel(frame, text=e.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+            ck.CTkLabel(frame, text=e.name, wraplength=200, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
 
             ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
