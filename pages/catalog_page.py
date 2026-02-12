@@ -46,7 +46,7 @@ class Catalog_Page:
             row = i // 3
             col = i % 3
 
-            frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
+            frame = ck.CTkFrame(self.main_frame, height=70, fg_color=('#cfcfcf','#333333'))
             frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
 
             # allow it to grow with window
