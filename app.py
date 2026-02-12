@@ -11,6 +11,7 @@ from pages.catalog_page import Catalog_Page
 from pages.workouts_page import Workouts_Page
 from components.User import User
 from pages.profile_create_topwindow import Profile_Creation
+from components.Tracking import Tracking
 
 app = ck.CTk()
 app.geometry('900x600')
@@ -35,6 +36,7 @@ def main():
     user.load()
 
     # Create tracker class
+    tracking = Tracking()
     
     # create tabs
     tabview = ck.CTkTabview(app)
