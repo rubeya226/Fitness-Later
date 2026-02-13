@@ -88,43 +88,40 @@ class Catalog:
 
 
     # FUNCTION: edit_custom_exercise will edit a premade exercise
-    # PARAMETER: takes the catalog object, exercise struct, along with the new name, tags, & desc
-    def edit_custom_exercise(self, exercise, name, tags, desc):
+    # PARAMETER: takes the catalog object, along with the new tags, & desc
+    def edit_custom_exercise(self, name, tags, desc):   
+        # grab exercise
+        for e in self.custom_exercises:
+            if (e.name.lower() ==  name.lower()):
+                exercise = e
+
         # ensure that exercise has custom tag, return false if not custom
         if (exercise.custom == False):
             return False
         
-        # open json file with saved exercise
-        with open(self.file_path, 'w') as f:
-            data = json.load(f)
-        
-        # find exercise in file
-        for e in data['exercises']:
-            if (e.name == exercise.name):
-                # update values
-                e.name = name,
-                e.tags = tags,
-                e.desc = desc
+        # update info in list
+        exercise.tags = tags,
+        exercise.desc = desc
     
         # save, passing error from save if needed
         return self.save_custom()
     
-    # FUNCTION: delete_custom_exercise will edit a premade exercise
+    # FUNCTION: delete_custom_exercise will remove the exercise from the list
     # PARAMETER: takes the catalog object, exercise struct
-    def delete_custom_exercise(self, exercise):
-        # ensure that exercise has custom tag, return false if not custom
-        if (exercise.custom == False):
+    def delete_custom_exercise(self, name):
+        try:
+            # grab exercise
+            for e in self.custom_exercises:
+                if (e.name.lower() ==  name.lower()):
+                    exercise = e
+
+            # ensure that exercise has custom tag, return false if not custom
+            if (exercise.custom == False):
+                return False
+            
+            self.custom_exercises.pop(exercise)
+        except Exception as e:  
             return False
-        
-        # open json file with saved exercise
-        with open(self.file_path, 'w') as f:
-            data = json.load(f)
-        
-        # copy all but the specified one
-        data["exercises"] = [
-            e for e in data["exercises"]
-            if e["name"] != exercise.name
-        ]
     
-        # save, passing error from save if needed
+        # save to JSON, passing error from save if needed
         return self.save_custom()
