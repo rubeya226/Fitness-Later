@@ -9,31 +9,37 @@
         {
           "name": "Bench Press",
           "tags": [
-            "chest"
+            "Chest"
           ],
-          "sets": 4,
-          "reps": 8
+          "sets": null,
+          "reps": null
         },
         {
           "name": "Pull-ups",
           "tags": [
-            "arms"
+            "Arms"
           ],
-          "sets": 3,
-          "reps": 10
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Test",
+          "tags": [
+            "Chest",
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
         }
       ],
       "date_logged": null,
       "schedule": {
-        "days_of_week": "Monday,Wednesday,Friday",
-        "time": "18:00",
-        "is_recurring": true,
+        "days_of_week": "Tuesday",
+        "time": "12:00",
+        "is_recurring": false,
         "is_active": true
       },
-      "notification": {
-        "enabled": true,
-        "minutes_before": 30
-      },
+      "notification": null,
       "logged_workouts": []
     },
     {
@@ -50,9 +56,14 @@
         }
       ],
       "date_logged": null,
-      "schedule": null,
+      "schedule": {
+        "days_of_week": "Monday",
+        "time": "1:00",
+        "is_recurring": true,
+        "is_active": true
+      },
       "notification": null,
-      "logged_workouts": null
+      "logged_workouts": []
     }
   ]
 }

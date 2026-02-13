@@ -41,8 +41,13 @@ class Account_Page:
     def refresh_list(self):
         self.list = self.planner.workouts
 
+    def unrender_widgets(self):
+        for w in self.workouts_frame.winfo_children():
+            w.destroy()
+
     def create_workout_widgets(self):
         self.refresh_list()
+        self.unrender_widgets()
         # create widgets based off returned list
         for w in self.planner.get_workouts_in_order():
             if w.date_logged is None:
