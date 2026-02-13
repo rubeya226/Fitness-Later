@@ -2,17 +2,28 @@ import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
 from pages.edit_workout_window import Edit_Workout_Window
+from pages.create_workout_window import Create_Workout_Window
 class Workouts_Page:
     def __init__(self, page, planner):
         # pointer to planner 
         self.planner = planner
         
+        # top frame holds the button and main_frame
+        self.top_frame = ck.CTkFrame(page)
+        self.top_frame.pack(fill='both', expand=True)
+
+        self.button_frame = ck.CTkFrame(self.top_frame)
+        self.button_frame.pack(fill="x")
+
         # divide page into two sections
-        self.main_frame = ck.CTkFrame(page)
-        self.main_frame.pack(fill='both', expand=True)
+        self.main_frame = ck.CTkFrame(self.top_frame)
+        self.main_frame.pack(fill='both', pady=10, expand=True)
         self.main_frame.rowconfigure(0, weight=1)
         self.main_frame.columnconfigure(0, weight=1)
         self.main_frame.columnconfigure(1, weight=1)
+
+        self.add_button = ck.CTkButton(self.button_frame, text="Add Workout", command=self.add_workout)
+        self.add_button.pack(side="left", padx=10, pady=10)
 
         self.unlogged_workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.unlogged_workouts_frame.grid(row=0, column=0, sticky='nsew', padx=10, pady=10)
@@ -68,3 +79,6 @@ class Workouts_Page:
             self.create_widgets()
         else:
             CTkMessagebox(self.main_frame, title='Error', message='Error deleting workout', icon='cancel', option_1='OK')
+
+    def add_workout(self):
+        Create_Workout_Window(self.planner, self)
