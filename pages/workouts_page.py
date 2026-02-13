@@ -243,7 +243,11 @@ class Workouts_Page:
 
 
     def log_workout(self, w):
-        pass
+        window = ck.CTkToplevel()
+        window.geometry('900x450')
+        window.title('Log Workout')
+        window.grab_set()
+
 
     def delete_workout(self, w):
         if self.planner.delete_workout(w.id):
