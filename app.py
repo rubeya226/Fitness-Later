@@ -23,6 +23,15 @@ catalog = Catalog()
 catalog.load_static()
 
 def main():
+
+    def refresh_on_tab_change():
+        current_tab = tabview.get()
+
+        if current_tab == 'Home':
+            home_page.create_workout_widgets()
+        elif current_tab == 'Account':
+            account_page.create_workout_widgets()
+
     global catalog # get preloaded
     global account_to_load # get existing value
 
@@ -37,7 +46,7 @@ def main():
     # Create tracker class
     
     # create tabs
-    tabview = ck.CTkTabview(app)
+    tabview = ck.CTkTabview(app, command=refresh_on_tab_change)
     tabview.pack(fill='both', expand=True)
 
     home_page_tab = tabview.add("Home")
