@@ -1,10 +1,11 @@
 import customtkinter as ck
 
 class Account_Page:
-    def __init__(self, page, name, username, goal, planner):
+    def __init__(self, page, name, username, goal, planner, user):
         # pointer to Planner class
         self.planner = planner
         self.list = planner.workouts
+        self.user = user
 
         # home frame with grid set up to divide page into sections
         self.main_frame = ck.CTkFrame(page)
@@ -17,6 +18,9 @@ class Account_Page:
         self.info_frame = ck.CTkFrame(self.main_frame)
         self.info_frame.grid(row=0, column=0, sticky='nsew', padx=10, pady=10)
 
+        self.edit_button = ck.CTkButton(self.info_frame, text='Edit Account', command=self.edit_account)
+        self.edit_button.pack(side='bottom',anchor='w', padx=20, pady=20)
+
         self.name = ck.CTkLabel(self.info_frame, text=name, font=('Arial', 32, 'bold'))
         self.name.pack(anchor='w',padx=20, pady=10)
 
@@ -28,7 +32,7 @@ class Account_Page:
 
         self.goal = ck.CTkLabel(self.info_frame, justify='left', wraplength=300, text=goal)
         self.goal.pack(anchor='w', padx=20, pady=0)
-
+        
         # frame to hold up coming workouts
         self.workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.workouts_frame.grid(row=0, column=1, sticky='nsew', padx=10, pady=10)
@@ -36,7 +40,7 @@ class Account_Page:
         self.workouts_frame_label = ck.CTkLabel(self.workouts_frame, text='Up Coming Workouts:', font=('Arial', 18, 'bold'))
         self.workouts_frame_label.pack(anchor='w', padx=10, pady=5)
 
-        self.create_workout_widgets()
+        self.create_workout_widgets() 
 
     def refresh_list(self):
         self.list = self.planner.workouts
@@ -65,3 +69,77 @@ class Account_Page:
                 # display schedule if it exists
                 if w.schedule:
                    ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)
+    
+    # Edit and Delete Account            
+    def edit_account(self):
+        # Popup window
+        dialog = ck.CTkToplevel(self.main_frame)
+        dialog.title("Edit Account")
+        dialog.geometry("400x450")
+        dialog.grab_set()
+        ck.CTkLabel(dialog, text="Edit Account", font=('Arial', 20, 'bold')).pack(pady=20)
+        
+        # Name field
+        ck.CTkLabel(dialog, text="Name:", font=('Arial', 14)).pack(anchor='w', padx=20, pady=(10,0))
+        name_entry = ck.CTkEntry(dialog, width=350)
+        name_entry.pack(padx=20, pady=5)
+        name_entry.insert(0, self.name.cget("text"))
+        
+        # Username field
+        ck.CTkLabel(dialog, text="Username:", font=('Arial', 14)).pack(anchor='w', padx=20, pady=(10,0))
+        username_entry = ck.CTkEntry(dialog, width=350)
+        username_entry.pack(padx=20, pady=5)
+        username_entry.insert(0, self.username.cget("text"))
+        
+        # Goal field
+        ck.CTkLabel(dialog, text="Goal:", font=('Arial', 14)).pack(anchor='w', padx=20, pady=(10,0))
+        goal_entry = ck.CTkTextbox(dialog, width=350, height=100)
+        goal_entry.pack(padx=20, pady=5)
+        goal_entry.insert("1.0", self.goal.cget("text"))
+        
+        def save_changes():
+            new_name = name_entry.get()
+            new_username = username_entry.get()
+            new_goal = goal_entry.get("1.0", "end-1c")
+            
+            self.name.configure(text=new_name)
+            self.username.configure(text=new_username)
+            self.goal.configure(text=new_goal)
+            
+            # Add save logic here
+            
+            dialog.destroy()
+        
+        def delete_account():
+            confirm = ck.CTkToplevel(dialog)
+            confirm.title("Confirm Delete")
+            confirm.geometry("350x200")
+            confirm.grab_set()
+            
+            ck.CTkLabel(confirm, text="Are you sure you want to\ndelete your account?", 
+                        font=('Arial', 16, 'bold'), text_color="red").pack(pady=30)
+            ck.CTkLabel(confirm, text="This action cannot be undone.").pack(pady=5)
+            
+            button_frame = ck.CTkFrame(confirm, fg_color="transparent")
+            button_frame.pack(pady=20)
+            def confirm_delete():
+                print("Account deleted!")
+                confirm.destroy()
+                dialog.destroy()
+            
+                ck.CTkButton(button_frame, text="Cancel", command=confirm.destroy,
+                            fg_color="gray").pack(side='left', padx=10)
+                ck.CTkButton(button_frame, text="Delete Account", command=confirm_delete,
+                            fg_color="red", hover_color="darkred").pack(side='left', padx=10)
+            
+        # Buttons at bottom of dialog
+        button_frame = ck.CTkFrame(dialog, fg_color="transparent")
+        button_frame.pack(pady=20)
+        
+        ck.CTkButton(button_frame, text="Save Changes", command=save_changes,
+                     width=150).pack(side='left', padx=10)
+        ck.CTkButton(button_frame, text="Delete Account", command=delete_account,
+                     fg_color="red", hover_color="darkred", width=150).pack(side='left', padx=10)
+
+            
+        
