@@ -1,4 +1,7 @@
+from anyio import Path
 import customtkinter as ck
+from flask import app, json
+import shutil
 
 class Account_Page:
     def __init__(self, page, name, username, goal, planner, user):
@@ -106,7 +109,19 @@ class Account_Page:
             self.username.configure(text=new_username)
             self.goal.configure(text=new_goal)
             
-            # Add save logic here
+            self.user.name = new_name
+            self.user.username = new_username
+            self.user.goal = new_goal
+            
+            user_file_path = Path(f'./data/{self.user.username}/account.json')
+            user_data = {
+                'name': new_name,
+                'username': new_username,
+                'goal': new_goal
+            }
+            
+            with open(user_file_path, 'w') as f:
+                json.dump(user_data, f, indent=2)
             
             dialog.destroy()
         
@@ -122,15 +137,32 @@ class Account_Page:
             
             button_frame = ck.CTkFrame(confirm, fg_color="transparent")
             button_frame.pack(pady=20)
+            
             def confirm_delete():
-                print("Account deleted!")
+                username_to_delete = self.user.username
+                
+                # Delete user's data folder
+                user_data_path = Path(f'./data/{username_to_delete}')
+                if user_data_path.exists():
+                    shutil.rmtree(user_data_path)
+                
+                #close dialogs
                 confirm.destroy()
                 dialog.destroy()
-            
-                ck.CTkButton(button_frame, text="Cancel", command=confirm.destroy,
-                            fg_color="gray").pack(side='left', padx=10)
-                ck.CTkButton(button_frame, text="Delete Account", command=confirm_delete,
-                            fg_color="red", hover_color="darkred").pack(side='left', padx=10)
+                
+                #destroy the main app and return to account selection
+                for widget in app.winfo_children():
+                    widget.destroy()
+                
+                # Recreate the start screen TODO
+                # recreate_start_screen()
+                
+                print(f"Account '{username_to_delete}' deleted successfully")
+                    
+            ck.CTkButton(button_frame, text="Cancel", command=confirm.destroy,
+                        fg_color="gray").pack(side='left', padx=10)
+            ck.CTkButton(button_frame, text="Delete Account", command=confirm_delete,
+                        fg_color="red", hover_color="darkred").pack(side='left', padx=10)
             
         # Buttons at bottom of dialog
         button_frame = ck.CTkFrame(dialog, fg_color="transparent")
