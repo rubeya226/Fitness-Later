@@ -2,6 +2,7 @@ from anyio import Path
 import customtkinter as ck
 from flask import app, json
 import shutil
+from app import recreate_start_screen
 
 class Account_Page:
     def __init__(self, page, name, username, goal, planner, user):
@@ -154,8 +155,7 @@ class Account_Page:
                 for widget in app.winfo_children():
                     widget.destroy()
                 
-                # Recreate the start screen TODO
-                # recreate_start_screen()
+                recreate_start_screen()
                 
                 print(f"Account '{username_to_delete}' deleted successfully")
                     

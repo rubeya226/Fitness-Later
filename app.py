@@ -22,6 +22,42 @@ account_to_load = {'value': "default"}
 catalog = Catalog()
 catalog.load_static()
 
+def recreate_start_screen():
+    
+    global account_to_load # get value in scope
+        
+    # get all current accounts in folder
+    accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()] + ['Create New Profile']
+
+    # create frame for profile selection
+    start_frame = ck.CTkFrame(master=app, width=900, height=600)
+    start_frame.pack(fill='both', expand=True)
+
+    start_label = ck.CTkLabel(start_frame, text='Select User')
+    start_label.pack(padx=20, pady=20)
+
+    # function to set variable to selected choice
+    def option_menu_callback(choice):
+        global account_to_load 
+        account_to_load['value'] = choice
+
+    # drop down menu with all accounts
+    drop_down_menu = ck.CTkOptionMenu(start_frame, values=accounts, command=option_menu_callback)
+    drop_down_menu.set('default')
+    drop_down_menu.pack(padx=20,pady=20)
+
+    def start_load_button_event():
+        global account_to_load # get main variable
+        if account_to_load['value'] == 'Create New Profile': # if create account render window
+            top_window = Profile_Creation(callback_func=main, destroy_frame=start_frame, account=account_to_load)
+            top_window.grab_set()
+
+        else: # clear start page and start main function
+            start_frame.destroy()
+            main()
+    start_load_button = ck.CTkButton(start_frame, text='Load User', command=start_load_button_event)
+    start_load_button.pack(padx=20, pady=20)
+
 def main():
     
     global catalog # get preloaded
@@ -61,40 +97,8 @@ def main():
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner, user)
 
 
-# get all current accounts in folder
-accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()] + ['Create New Profile']
-
-# create frame for profile selection
-start_frame = ck.CTkFrame(master=app, width=900, height=600)
-start_frame.pack(fill='both', expand=True)
-
-start_label = ck.CTkLabel(start_frame, text='Select User')
-start_label.pack(padx=20, pady=20)
-
-# function to set variable to selected choice
-def option_menu_callback(choice):
-    global account_to_load 
-    account_to_load['value'] = choice
-
-# drop down menu with all accounts
-drop_down_menu = ck.CTkOptionMenu(start_frame, values=accounts, command=option_menu_callback)
-drop_down_menu.set('default')
-drop_down_menu.pack(padx=20,pady=20)
-
-def start_load_button_event():
-    global account_to_load # get main variable
-    if account_to_load['value'] == 'Create New Profile': # if create account render window
-        top_window = Profile_Creation(callback_func=main, destroy_frame=start_frame, account=account_to_load)
-        top_window.grab_set()
-
-    else: # clear start page and start main function
-        start_frame.destroy()
-        main()
-start_load_button = ck.CTkButton(start_frame, text='Load User', command=start_load_button_event)
-start_load_button.pack(padx=20, pady=20)
-
-
-
+#start screen to select account to load or create new account
+recreate_start_screen()
 
 # load app
 app.mainloop()
