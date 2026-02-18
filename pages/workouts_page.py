@@ -42,9 +42,15 @@ class Workouts_Page:
     
     def create_widgets(self):
         self.remove_widgets()
+
+        logged_workouts_label = ck.CTkLabel(self.logged_workouts_frame, text='Logged Workouts', font=('Arial', 16, 'bold'))
+        logged_workouts_label.pack()
+
+        unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Unlogged Workouts', font=('Arial', 16, 'bold'))
+        unlogged_workouts_label.pack()
         for w in self.planner.workouts:
             if w.date_logged:
-                frame = ck.CTkFrame(self.logged_workouts_frame)
+                frame = ck.CTkFrame(self.logged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 
                 ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
@@ -55,7 +61,7 @@ class Workouts_Page:
                 ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
             if not w.date_logged:
-                frame = ck.CTkFrame(self.unlogged_workouts_frame)
+                frame = ck.CTkFrame(self.unlogged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 
                 ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
