@@ -94,7 +94,7 @@ def main():
     home_page = Home_page(home_page_tab, planner)
     workouts_page = Workouts_Page(workouts_page_tab, planner)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)
-    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner, user)
+    account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner, user, recreate_start_screen_func=recreate_start_screen)
 
 
 #start screen to select account to load or create new account

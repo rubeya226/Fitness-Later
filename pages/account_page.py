@@ -2,14 +2,15 @@ from anyio import Path
 import customtkinter as ck
 from flask import app, json
 import shutil
-from app import recreate_start_screen
+
 
 class Account_Page:
-    def __init__(self, page, name, username, goal, planner, user):
+    def __init__(self, page, name, username, goal, planner, user, recreate_start_screen_func=None):
         # pointer to Planner class
         self.planner = planner
         self.list = planner.workouts
         self.user = user
+        self.recreate_start_screen_func = recreate_start_screen_func
 
         # home frame with grid set up to divide page into sections
         self.main_frame = ck.CTkFrame(page)
@@ -155,8 +156,9 @@ class Account_Page:
                 for widget in app.winfo_children():
                     widget.destroy()
                 
-                recreate_start_screen()
-                
+                if self.recreate_start_screen_func:
+                    self.recreate_start_screen_func()
+                    
                 print(f"Account '{username_to_delete}' deleted successfully")
                     
             ck.CTkButton(button_frame, text="Cancel", command=confirm.destroy,
