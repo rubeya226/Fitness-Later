@@ -1,11 +1,13 @@
 import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
+from pages.generate_workout_window import Generate_Workout_Window
 
 class Create_Workout_Window:
-    def __init__(self, planner, page):
+    def __init__(self, planner, page, catalog):
             self.planner = planner
             self.page = page
+            self.catalog = catalog
         
             # create top window
             self.window = ck.CTkToplevel()
@@ -34,6 +36,9 @@ class Create_Workout_Window:
             
             self.add_exercises_button = ck.CTkButton(self.exercises_frame, text='Add', command=self.add_e)
             self.add_exercises_button.pack(side='bottom')
+
+            self.generate_button = ck.CTkButton(self.exercises_frame, text="Generate", command=self.generate_workout)
+            self.generate_button.pack(side='bottom')
 
             self.scheduling_frame = ck.CTkFrame(self.window)
             self.scheduling_frame.pack(fill='x', padx=10, pady=10)
@@ -174,4 +179,41 @@ class Create_Workout_Window:
                 if self.recurring_frame:
                     self.recurring_frame.destroy()
                     self.recurring_frame = None
+    
+    def generate_workout_callback(self, exercises):
+        self.options = ['Arms', 'Chest', 'Core', 'Legs', 'Cardio']
+        for e in exercises:
+            frame = ck.CTkFrame(self.exercises_frame)
+            frame.pack(fill='x')
 
+            e_name = ck.CTkEntry(frame)
+            e_name.insert(0,e.name)
+            e_name.pack(side='left')
+
+            checkbox_vars = []
+
+            tags_frame = ck.CTkFrame(frame)
+            tags_frame.pack(side='left')
+
+            # display all check boxes
+            for i, option in enumerate(self.options):
+                var = ck.StringVar(value='off')
+                checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
+                checkbox.pack(side='left')
+                checkbox_vars.append(var)
+
+            self.exercises_entries.append((e_name, checkbox_vars))
+
+            def make_remove_command(f, entry):
+                def remove():
+                    f.destroy()
+                    if entry in self.exercises_entries:
+                        self.exercises_entries.remove(entry)
+                return remove
+
+            remove_button = ck.CTkButton(frame, text='Remove', command=make_remove_command(frame, (e_name, checkbox_vars)))
+            remove_button.pack(side='right')
+
+
+    def generate_workout(self):
+        Generate_Workout_Window(self.catalog, self.generate_workout_callback) #add parameters

@@ -4,9 +4,10 @@ from CTkMessagebox import CTkMessagebox
 from pages.edit_workout_window import Edit_Workout_Window
 from pages.create_workout_window import Create_Workout_Window
 class Workouts_Page:
-    def __init__(self, page, planner):
+    def __init__(self, page, planner, catalog):
         # pointer to planner 
         self.planner = planner
+        self.catalog = catalog
         
         # top frame holds the button and main_frame
         self.top_frame = ck.CTkFrame(page)
@@ -81,4 +82,4 @@ class Workouts_Page:
             CTkMessagebox(self.main_frame, title='Error', message='Error deleting workout', icon='cancel', option_1='OK')
 
     def add_workout(self):
-        Create_Workout_Window(self.planner, self)
+        Create_Workout_Window(self.planner, self, self.catalog)
