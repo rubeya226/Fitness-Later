@@ -31,6 +31,8 @@ def main():
             home_page.create_workout_widgets()
         elif current_tab == 'Account':
             account_page.create_workout_widgets()
+        elif current_tab == 'Workouts':
+            workouts_page.create_widgets()
 
     global catalog # get preloaded
     global account_to_load # get existing value
@@ -57,7 +59,7 @@ def main():
     # load each page from classes
     home_page = Home_page(home_page_tab, planner)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner)
-    workouts_page = Workouts_Page(workouts_page_tab, planner)
+    workouts_page = Workouts_Page(workouts_page_tab, planner, catalog)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)
 
 
