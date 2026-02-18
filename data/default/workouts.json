@@ -1,6 +1,6 @@
 {
-  "next_id": 9,
-  "count": 7,
+  "next_id": 10,
+  "count": 8,
   "workouts": [
     {
       "name": "Upper Body Strength",
@@ -64,6 +64,52 @@
       },
       "notification": null,
       "logged_workouts": []
+    },
+    {
+      "name": "Test6",
+      "id": 9,
+      "exercises": [
+        {
+          "name": "Standing Oblique Crunch",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Diamond Push Ups",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Crunches",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Burpees",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Wall Push Ups",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Russian Twists",
+          "tags": [],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "date_logged": null,
+      "schedule": null,
+      "notification": null,
+      "logged_workouts": null
     }
   ]
 }

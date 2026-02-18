@@ -91,6 +91,8 @@ class Planner:
     
     def add_workout(self, name, exercises, days, time, recurring):
         try:
+            if name is None or name == '':
+                return False
             w = None
             # if scheduling is provided add it
             if days and time and recurring is not None:
@@ -110,6 +112,8 @@ class Planner:
         
     def replace_workout(self, name, id, exercises, days, time, recurring):
         try:
+            if name is None or name == "":
+                return False
             w = None
             # if scheduling is provided add it
             if days and time and recurring is not None:

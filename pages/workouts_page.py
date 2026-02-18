@@ -41,6 +41,7 @@ class Workouts_Page:
             w.destroy()
     
     def create_widgets(self):
+        self.remove_widgets()
         for w in self.planner.workouts:
             if w.date_logged:
                 frame = ck.CTkFrame(self.logged_workouts_frame)
