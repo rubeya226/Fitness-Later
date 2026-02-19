@@ -197,7 +197,8 @@ class Create_Workout_Window:
 
             # display all check boxes
             for i, option in enumerate(self.options):
-                var = ck.StringVar(value='off')
+                initial_value = 'on' if option.lower() in [t.lower() for t in e.tags] else 'off'
+                var = ck.StringVar(value=initial_value)
                 checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
                 checkbox.pack(side='left')
                 checkbox_vars.append(var)
