@@ -49,7 +49,7 @@ class Workouts_Page:
         unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Unlogged Workouts', font=('Arial', 16, 'bold'))
         unlogged_workouts_label.pack()
         for w in self.planner.workouts:
-            if w.date_logged:
+            if w.date_logged and w.schedule.is_recurring == False:
                 frame = ck.CTkFrame(self.logged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 
@@ -60,7 +60,7 @@ class Workouts_Page:
                 ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
                 ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
-            if not w.date_logged:
+            if not w.date_logged or w.schedule.is_recurring:
                 frame = ck.CTkFrame(self.unlogged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 

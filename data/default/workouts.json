@@ -1,6 +1,6 @@
 {
-  "next_id": 10,
-  "count": 8,
+  "next_id": 11,
+  "count": 9,
   "workouts": [
     {
       "name": "Upper Body Strength",
@@ -32,7 +32,9 @@
           "reps": null
         }
       ],
-      "date_logged": null,
+      "date_logged": [
+        "2/18/2026"
+      ],
       "schedule": {
         "days_of_week": "Tuesday",
         "time": "12:00",
@@ -55,7 +57,7 @@
           "reps": null
         }
       ],
-      "date_logged": null,
+      "date_logged": [],
       "schedule": {
         "days_of_week": "Monday",
         "time": "1:00",
@@ -106,10 +108,49 @@
           "reps": null
         }
       ],
+      "date_logged": [],
+      "schedule": {
+        "days_of_week": "Thursday",
+        "time": "2:00",
+        "is_recurring": false,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "test1",
+      "id": 10,
+      "exercises": [
+        {
+          "name": "Glute Bridge",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Pulse Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Hip Circles",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
       "date_logged": null,
       "schedule": null,
       "notification": null,
-      "logged_workouts": null
+      "logged_workouts": []
     }
   ]
 }

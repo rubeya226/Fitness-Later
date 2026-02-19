@@ -41,7 +41,7 @@ class Home_page:
         self.unrender_widgets()
         # display workouts in order of net up
         for w in self.planner.get_workouts_in_order():
-            if w.date_logged is None:
+            if len(w.date_logged) == 0 or w.schedule.is_recurring:
                 frame = ck.CTkFrame(self.workouts_frame)
                 frame.pack(fill='x',pady=10)
 
