@@ -15,7 +15,14 @@ class Edit_Workout_Window:
             self.window.title('Edit Workout')
             self.window.grab_set()
 
-            self.name_frame = ck.CTkFrame(self.window)
+            self.tabview = ck.CTkTabview(self.window)
+            self.tabview.pack(fill='both', expand=True)
+
+            self.workout_tab = self.tabview.add("Workout")
+            self.logged_tab = self.tabview.add('Logged')
+
+            # Workout Tab
+            self.name_frame = ck.CTkFrame(self.workout_tab)
             self.name_frame.pack(fill='x', padx=10, pady=10)
 
             self.name_label = ck.CTkLabel(self.name_frame, text='Workout Name:', font=('Arial', 16, 'bold'))
@@ -26,7 +33,7 @@ class Edit_Workout_Window:
             self.name.insert(0, w.name)
             self.name.pack(side='left', padx=10)
 
-            self.exercises_frame = ck.CTkFrame(self.window)
+            self.exercises_frame = ck.CTkFrame(self.workout_tab)
             self.exercises_frame.pack(fill='x', padx=10, pady=10)
 
             self.exercises_label = ck.CTkLabel(self.exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
@@ -72,7 +79,7 @@ class Edit_Workout_Window:
             self.add_exercises_button = ck.CTkButton(self.exercises_frame, text='Add', command=self.add_e)
             self.add_exercises_button.pack(side='bottom')
 
-            self.scheduling_frame = ck.CTkFrame(self.window)
+            self.scheduling_frame = ck.CTkFrame(self.workout_tab)
             self.scheduling_frame.pack(fill='x', padx=10, pady=10)
 
             self.scheduling_label = ck.CTkLabel(self.scheduling_frame, text='Schedule:', font=('Arial', 16, 'bold'))
@@ -92,7 +99,7 @@ class Edit_Workout_Window:
             self.render_scheduling()
 
 
-            self.buttons_frame = ck.CTkFrame(self.window)
+            self.buttons_frame = ck.CTkFrame(self.workout_tab)
             self.buttons_frame.pack(fill='x', padx=10, pady=10)
 
             
@@ -101,6 +108,20 @@ class Edit_Workout_Window:
 
             self.cancel_button = ck.CTkButton(self.buttons_frame, text='Cancel', command=self.window.destroy)
             self.cancel_button.pack(side='right')
+
+
+            # Logged Tab
+
+            # TODO convert array to tuple format
+            options = [f'{i+1}: {date}' for i, date in enumerate(w.date_logged)] if not len(w.date_logged) == 0 else ["No Logged Workouts"]
+            self.menu_frame = ck.CTkFrame(self.logged_tab)
+            self.menu_frame.pack(fill='x')
+
+            self.logged_menu = ck.CTkOptionMenu(self.menu_frame, values=options, command=self.render_logged)
+            self.logged_menu.pack()
+
+            self.logged_exercises_frame = ck.CTkFrame(self.logged_tab)
+            self.logged_exercises_frame.pack(fill='x')
 
 
         def save(self):
@@ -213,4 +234,41 @@ class Edit_Workout_Window:
                     if self.recurring_frame:
                         self.recurring_frame.destroy()
                         self.recurring_frame = None
+
+        def render_logged(self, date):
+            if date == 'No Logged Workouts':
+                return
+            else:
+                index = int(date.split(':')[0]) - 1
+
+                name = ck.CTkLabel(self.logged_exercises_frame, text=f'{self.w.name}: {date.split(':')[1]}', font=('Arial', 16, 'bold'))
+                name.pack()
+
+                
+                print(len(self.w.logged_workouts))
+                for e in self.w.logged_workouts[index]:
+                    frame = ck.CTkFrame(self.logged_exercises_frame)
+                    frame.pack(fill='x')
+
+                    e_name = ck.CTkLabel(frame, text=e.name)
+                    e_name.pack(side='left')
+
+                    sets_reps_frame = ck.CTkFrame(frame)
+                    sets_reps_frame.pack(side='left')
+
+                    sets = ck.CTkEntry(sets_reps_frame)
+                    sets.pack(side='left')
+
+                    reps = ck.CTkEntry(sets_reps_frame)
+                    reps.pack(side='left')
+
+                    def make_remove_command(f, entry):
+                        def remove():
+                            f.destroy()
+                            if entry in self.exercises_entries:
+                                self.exercises_entries.remove(entry)
+                        return remove
+
+                    remove_button = ck.CTkButton(frame, text='Remove', command=frame.destroy)
+                    remove_button.pack(side='right')
 

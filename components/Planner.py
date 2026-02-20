@@ -119,15 +119,7 @@ class Planner:
                 )
 
             else:
-                w = workout(
-                    name=name, 
-                    id=self.next_id, 
-                    exercises=exercises, 
-                    schedule=None, 
-                    notification=None, 
-                    logged_workouts=[]
-                    )
-                
+                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
             self.next_id += 1
             self.workouts.append(w)
             self.count += 1
@@ -160,14 +152,7 @@ class Planner:
                 logged_workouts=logged_workouts
                 )
             else: 
-                w = workout(
-                    name=name, 
-                    id=id, 
-                    exercises=exercises, 
-                    schedule=None, 
-                    notification=None, 
-                    logged_workouts=logged_workouts
-                    )
+                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
             
             # find and replace workout
             for i, w_c in enumerate(self.workouts):
