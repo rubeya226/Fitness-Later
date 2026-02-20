@@ -136,6 +136,18 @@ class Planner:
             return True
         except Exception as e:
             return False
+    
+    def log_workout(self, id, user_logged):
+        try:
+            for w in self.workouts: 
+                if w.id == id: 
+                    w.logged_workouts.append(user_logged)
+                    w.date_logged = user_logged.date
+                    break
+            self.save()
+            return True
+        except Exception as e: 
+            return False
         
     def delete_workout(self, id):
         try:
