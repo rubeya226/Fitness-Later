@@ -20,6 +20,16 @@ class notifications:
     enabled: bool
     minutes_before: int
 
+@dataclass 
+class logged_exercise: 
+    name: str
+    sets_completed: int
+
+@dataclass
+class logged_workout_entry:
+    date: str
+    exercises: List[logged_exercise]
+
 
 @dataclass
 class workout:
@@ -29,4 +39,4 @@ class workout:
     date_logged: Optional[str] = None
     schedule: Optional[scheduled] = None
     notification: Optional[notifications] = None
-    logged_workouts: Optional[List[List[planned_exercise]]] = field(default_factory=list)
+    logged_workouts: Optional[List[logged_workout_entry]] = field(default_factory=list)

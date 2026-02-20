@@ -2,6 +2,8 @@ import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
 from pages.edit_workout_window import Edit_Workout_Window
+from pages.log_workout_window import Log_Workout_Window
+
 class Workouts_Page:
     def __init__(self, page, planner):
         # pointer to planner 
@@ -52,10 +54,10 @@ class Workouts_Page:
                 ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
     def edit_workout(self, w): # WILL BECOME OWN CLASS AT SOME POINT
-       Edit_Workout_Window(w, self.planner, self)
+        Edit_Workout_Window(w, self.planner, self)
 
     def log_workout(self, w):
-        pass
+        Log_Workout_Window(w, self.planner, self)
 
     def delete_workout(self, w):
         if self.planner.delete_workout(w.id):
