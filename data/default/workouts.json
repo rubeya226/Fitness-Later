@@ -1,5 +1,5 @@
 {
-  "next_id": 7,
+  "next_id": 6,
   "count": 5,
   "workouts": [
     {
@@ -32,7 +32,6 @@
           "reps": null
         }
       ],
-      "date_logged": null,
       "schedule": {
         "days_of_week": "Tuesday",
         "time": "12:00",
@@ -40,7 +39,28 @@
         "is_active": true
       },
       "notification": null,
-      "logged_workouts": []
+      "logged_workouts": [
+        {
+          "date": "2026-02-20",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets_completed": 4,
+              "reps_completed": 15
+            },
+            {
+              "name": "Pull-ups",
+              "sets_completed": 3,
+              "reps_completed": 13
+            },
+            {
+              "name": "Test",
+              "sets_completed": 2,
+              "reps_completed": 20
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Leg Day",
@@ -55,13 +75,180 @@
           "reps": null
         }
       ],
-      "date_logged": null,
       "schedule": {
         "days_of_week": "Monday",
         "time": "1:00",
         "is_recurring": true,
         "is_active": true
       },
+      "notification": null,
+      "logged_workouts": [
+        {
+          "date": "2026-02-20",
+          "exercises": [
+            {
+              "name": "Squats",
+              "sets_completed": 3,
+              "reps_completed": 8
+            }
+          ]
+        },
+        {
+          "date": "2026-02-20",
+          "exercises": [
+            {
+              "name": "Squats",
+              "sets_completed": 5,
+              "reps_completed": 8
+            }
+          ]
+        },
+        {
+          "date": "2026-02-20",
+          "exercises": [
+            {
+              "name": "Squats",
+              "sets_completed": 4,
+              "reps_completed": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test6",
+      "id": 3,
+      "exercises": [
+        {
+          "name": "Standing Oblique Crunch",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Diamond Push Ups",
+          "tags": [
+            "Chest"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Crunches",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Burpees",
+          "tags": [
+            "Cardio"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Wall Push Ups",
+          "tags": [
+            "Arms"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Russian Twists",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Tuesday",
+        "time": "2:00",
+        "is_recurring": false,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "test1",
+      "id": 4,
+      "exercises": [
+        {
+          "name": "Glute Bridge",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Pulse Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Hip Circles",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": null,
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "Test2",
+      "id": 5,
+      "exercises": [
+        {
+          "name": "Plank",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Side Leg Raises",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Chair Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Shoulder Taps",
+          "tags": [
+            "Arms",
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": null,
       "notification": null,
       "logged_workouts": []
     }
