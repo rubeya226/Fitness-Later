@@ -145,3 +145,7 @@ class Catalog:
             possible_exercises.pop(rand)
 
         return gen_workout
+    def clear_custom(self):
+        self.custom_exercises = []
+        self.custom_count = 0
+        self.file_path = './data/default/dynamic.json'
