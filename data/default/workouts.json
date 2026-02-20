@@ -1,6 +1,6 @@
 {
-  "next_id": 5,
-  "count": 4,
+  "next_id": 6,
+  "count": 5,
   "workouts": [
     {
       "name": "Upper Body Strength",
@@ -42,7 +42,33 @@
         "is_active": true
       },
       "notification": null,
-      "logged_workouts": []
+      "logged_workouts": [[
+        {
+          "name": "Bench Press",
+          "tags": [
+            "Chest"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Pull-ups",
+          "tags": [
+            "Arms"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Test",
+          "tags": [
+            "Chest",
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ]]
     },
     {
       "name": "Leg Day",
@@ -110,7 +136,7 @@
       ],
       "date_logged": [],
       "schedule": {
-        "days_of_week": "Thursday",
+        "days_of_week": "Tuesday",
         "time": "2:00",
         "is_recurring": false,
         "is_active": true
@@ -147,10 +173,53 @@
           "reps": null
         }
       ],
-      "date_logged": null,
+      "date_logged": [],
       "schedule": null,
       "notification": null,
       "logged_workouts": []
+    },
+    {
+      "name": "Test2",
+      "id": 5,
+      "exercises": [
+        {
+          "name": "Plank",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Side Leg Raises",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Chair Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Shoulder Taps",
+          "tags": [
+            "Arms",
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "date_logged": [],
+      "schedule": null,
+      "notification": null,
+      "logged_workouts": null
     }
   ]
 }

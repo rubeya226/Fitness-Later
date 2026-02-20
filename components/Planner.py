@@ -99,7 +99,7 @@ class Planner:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=self.next_id, exercises=exercises, schedule=s)
             else:
-                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
             self.next_id += 1
             self.workouts.append(w)
             self.count += 1
@@ -120,7 +120,7 @@ class Planner:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=id, exercises=exercises, schedule=s)
             else: 
-                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
             
             # find and replace workout
             for i, w_c in enumerate(self.workouts):
