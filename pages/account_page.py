@@ -4,6 +4,7 @@ import json
 import shutil
 import time
 import os
+import stat
 
 class Account_Page:
     def __init__(self, page, name, username, goal, planner, user, recreate_start_screen_func=None):
@@ -154,36 +155,39 @@ class Account_Page:
             button_frame.pack(pady=20)
 
             def confirm_delete():
+                from __main__ import catalog
                 
                 username_to_delete = self.user.username
                 user_folder = Path(f'./data/{username_to_delete}')
                 
-                # 1. Destroy the UI tabs first to stop any background 
-                # refresh cycles or widget observers that might be touching files.
+            
+                catalog.clear_custom()
+
+                # CLEAR OTHER POINTERS
+                self.planner.workouts = []
+                self.planner.file_path = ""
+                self.user.file_path = ""
+                
                 confirm.destroy()
                 dialog.destroy()
-
-                # 2. Force garbage collection or explicitly tell your components 
-                # to release files if you have a method for it.
-                # self.planner.close_files() <- If you implement this
-                
-                # 3. Use shutil.rmtree instead of individual os.remove calls.
-                # It is more robust for deleting directories.
-                import shutil
-                
+               
                 # Give the OS a tiny heartbeat to release file locks
-                import time
-                time.sleep(0.1) 
-
-                try:
-                    shutil.rmtree(user_folder)
-                    print(f"Account {username_to_delete} deleted.")
-                except PermissionError:
-                    print("Still locked. Ensure all File objects are closed in Planner/User classes.")
-                           
-                self.planner = None
+                time.sleep(0.3) 
                 
-                #TODO FIX THIS
+                def remove_readonly(func, path, excinfo):
+                    os.chmod(path, stat.S_IWRITE)
+                    func(path)
+                            
+                if user_folder.exists():
+                    try:
+                        shutil.rmtree(user_folder, onexc=remove_readonly)
+                        print(f"Account {username_to_delete} deleted.")
+                    except PermissionError:
+                        print("Still locked. Ensure all File objects are closed in Planner/User classes.")
+                    except Exception as e:
+                        print(f"Delete failed: {e}")
+                
+            
                 if self.recreate_start_screen_func:
                     self.recreate_start_screen_func()
                         

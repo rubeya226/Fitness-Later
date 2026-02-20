@@ -18,6 +18,8 @@ app.title('MHT FitLater')
 # string of account to load (dict so that it can be passed as a reference)
 account_to_load = {'value': "default"}
 
+tabview = None
+
 # preload catalog
 catalog = Catalog()
 catalog.load_static()
@@ -25,6 +27,12 @@ catalog.load_static()
 def recreate_start_screen():
     
     global account_to_load # get value in scope
+    
+    if 'tabview' in globals():
+        try:
+            tabview.destroy() # destroy main container if it exists
+        except:
+            pass
         
     # get all current accounts in folder
     accounts = [d.name for d in Path('./data/').iterdir() if d.is_dir()] + ['Create New Profile']
@@ -59,6 +67,8 @@ def recreate_start_screen():
     start_load_button.pack(padx=20, pady=20)
 
 def main():
+    
+    global tabview # get main container
     
     global catalog # get preloaded
     global account_to_load # get existing value

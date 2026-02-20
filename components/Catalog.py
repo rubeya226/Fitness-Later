@@ -128,3 +128,8 @@ class Catalog:
     
         # save, passing error from save if needed
         return self.save_custom()
+    
+    def clear_custom(self):
+        self.custom_exercises = []
+        self.custom_count = 0
+        self.file_path = './data/default/dynamic.json'
