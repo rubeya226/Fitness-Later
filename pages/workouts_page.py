@@ -2,19 +2,31 @@ import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
 from pages.edit_workout_window import Edit_Workout_Window
+from pages.create_workout_window import Create_Workout_Window
 from pages.log_workout_window import Log_Workout_Window
 
 class Workouts_Page:
-    def __init__(self, page, planner):
+    def __init__(self, page, planner, catalog):
         # pointer to planner 
         self.planner = planner
+        self.catalog = catalog
         
+        # top frame holds the button and main_frame
+        self.top_frame = ck.CTkFrame(page)
+        self.top_frame.pack(fill='both', expand=True)
+
+        self.button_frame = ck.CTkFrame(self.top_frame)
+        self.button_frame.pack(fill="x")
+
         # divide page into two sections
-        self.main_frame = ck.CTkFrame(page)
-        self.main_frame.pack(fill='both', expand=True)
+        self.main_frame = ck.CTkFrame(self.top_frame)
+        self.main_frame.pack(fill='both', pady=10, expand=True)
         self.main_frame.rowconfigure(0, weight=1)
         self.main_frame.columnconfigure(0, weight=1)
         self.main_frame.columnconfigure(1, weight=1)
+
+        self.add_button = ck.CTkButton(self.button_frame, text="Add Workout", command=self.add_workout)
+        self.add_button.pack(side="left", padx=10, pady=10)
 
         self.unlogged_workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.unlogged_workouts_frame.grid(row=0, column=0, sticky='nsew', padx=10, pady=10)
@@ -31,12 +43,17 @@ class Workouts_Page:
             w.destroy()
     
     def create_widgets(self):
-        for w in self.planner.workouts:
-            # each workout, show on "Workouts" side
-            frame = ck.CTkFrame(self.unlogged_workouts_frame)
-            frame.pack(fill='x', padx=5, pady=5)
+        self.remove_widgets()
 
-            ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+        logged_workouts_label = ck.CTkLabel(self.logged_workouts_frame, text='Logged Workouts', font=('Arial', 16, 'bold'))
+        logged_workouts_label.pack()
+
+        unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Unlogged Workouts', font=('Arial', 16, 'bold'))
+        unlogged_workouts_label.pack()
+        for w in self.planner.workouts:
+            if w.date_logged and w.schedule.is_recurring == False:
+                frame = ck.CTkFrame(self.logged_workouts_frame, fg_color=('#cfcfcf','#333333'))
+                frame.pack(fill='x', padx=5, pady=5)
 
             # lambda functions to pass the given workout object to the functions
             ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
@@ -49,8 +66,9 @@ class Workouts_Page:
                     frame = ck.CTkFrame(self.logged_workouts_frame)
                     frame.pack(fill='x', padx=5, pady=5)
 
-                    ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
-                    ck.CTkLabel(frame, text=f"Logged: {logged_w.date}", font=('Arial', 12)).pack(anchor='w', padx=5)   
+            if not w.date_logged or w.schedule.is_recurring:
+                frame = ck.CTkFrame(self.unlogged_workouts_frame, fg_color=('#cfcfcf','#333333'))
+                frame.pack(fill='x', padx=5, pady=5)
 
                     # lambda functions to pass the given workout object to the functions
                     ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
@@ -70,3 +88,6 @@ class Workouts_Page:
             self.create_widgets()
         else:
             CTkMessagebox(self.main_frame, title='Error', message='Error deleting workout', icon='cancel', option_1='OK')
+
+    def add_workout(self):
+        Create_Workout_Window(self.planner, self, self.catalog)

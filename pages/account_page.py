@@ -50,7 +50,7 @@ class Account_Page:
         self.unrender_widgets()
         # create widgets based off returned list
         for w in self.planner.get_workouts_in_order():
-            if w.date_logged is None:
+            if len(w.date_logged) == 0 or w.schedule.is_recurring:
                 frame = ck.CTkFrame(self.workouts_frame)
                 frame.pack(fill='x',pady=10)
 

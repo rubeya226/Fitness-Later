@@ -74,7 +74,7 @@ class Catalog_Page:
                 if e.custom:
                     row = i // 3
                     col = i % 3
-                    frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
+                    frame = ck.CTkFrame(self.main_frame, height=70, fg_color=('#cfcfcf','#333333'))
                     frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
 
                     frame.grid_propagate(False)
@@ -91,7 +91,7 @@ class Catalog_Page:
                 if tag.lower() in [ t.lower() for t in e.tags]:
                     row = i // 3
                     col = i % 3
-                    frame = ck.CTkFrame(self.main_frame, height=70, fg_color='#333333')
+                    frame = ck.CTkFrame(self.main_frame, height=70, fg_color=('#cfcfcf','#333333'))
                     frame.grid(row=row, column=col, padx=5, pady=10, sticky='nsew')
 
                     frame.grid_propagate(False)
