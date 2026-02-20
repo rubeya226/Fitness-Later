@@ -21,6 +21,26 @@ class Home_page:
         self.tracking_frame_label = ck.CTkLabel(self.tracking_frame, text='Statistics:', font=('Arial',24,'bold'))
         self.tracking_frame_label.pack(anchor='w', padx=20, pady=10)
 
+        self.tracking_subframe = ck.CTkFrame(self.tracking_frame)
+        self.tracking_subframe.pack(fill='both', expand=True)
+
+        self.tracking_subframe.rowconfigure(0, weight=1)
+        self.tracking_subframe.rowconfigure(1, weight=1)
+        self.tracking_subframe.columnconfigure(0, weight=1)
+        self.tracking_subframe.columnconfigure(1, weight=1)
+
+        self.all_times_reps = ck.CTkFrame(self.tracking_subframe)
+        self.all_times_reps.grid(row=0, column=0, sticky='nsew', padx=3, pady=3)
+
+        self.all_times_sets = ck.CTkFrame(self.tracking_subframe)
+        self.all_times_sets.grid(row=1, column=0, sticky='nsew', padx=3, pady=3)
+
+        self.week_times_reps = ck.CTkFrame(self.tracking_subframe)
+        self.week_times_reps.grid(row=0, column=1, sticky='nsew', padx=3, pady=3)
+
+        self.week_times_sets = ck.CTkFrame(self.tracking_subframe)
+        self.week_times_sets.grid(row=1, column=1, sticky='nsew', padx=3, pady=3)
+
         # frame for all workouts
         self.workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.workouts_frame.grid(row=0, column=1, sticky='nsew', padx=10, pady=10)
@@ -60,14 +80,15 @@ class Home_page:
                    ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)
         
         # clear previous charts
-        for widget in self.tracking_frame.winfo_children():
-            widget.destroy()
+        for frame in [self.week_times_reps, self.all_times_reps, self.week_times_sets, self.all_times_sets]:
+            for widget in frame.winfo_children():
+                widget.destroy()
 
         self.tracker.calc(self.planner.workouts)
 
         # Weekly Pie
         self.draw_pie_chart(
-            self.tracking_frame,
+            self.week_times_sets,
             {
                 "Upper Body": self.tracker.sets_upper_body_week,
                 "Lower Body": self.tracker.sets_lower_body_week,
@@ -80,7 +101,7 @@ class Home_page:
 
         # All Time Pie
         self.draw_pie_chart(
-            self.tracking_frame,
+            self.all_times_sets,
             {
                 "Upper Body": self.tracker.sets_upper_body_comp,
                 "Lower Body": self.tracker.sets_lower_body_comp,
@@ -90,6 +111,30 @@ class Home_page:
             },
             "All-Time Sets"
             )
+        
+        self.draw_pie_chart(
+            self.week_times_reps,
+            {
+                "Upper Body": self.tracker.reps_upper_body_week,
+                "Lower Body": self.tracker.reps_lower_body_week,
+                "Core": self.tracker.reps_core_week,
+                "Arms": self.tracker.reps_arms_week,
+                "Cardio": self.tracker.reps_cardio_week
+            },
+            "Weekly Reps"
+        )
+
+        self.draw_pie_chart(
+        self.all_times_reps,
+        {
+            "Upper Body": self.tracker.reps_upper_body_comp,
+            "Lower Body": self.tracker.reps_lower_body_comp,
+            "Core": self.tracker.reps_core_comp,
+            "Arms": self.tracker.reps_arms_comp,
+            "Cardio": self.tracker.reps_cardio_comp
+        },
+        "All-Time reps"
+        )
 
     def draw_pie_chart(self, parent_frame, stats_dict, title):
         """
@@ -102,7 +147,7 @@ class Home_page:
         """
 
         chart_frame = ck.CTkFrame(parent_frame)
-        chart_frame.pack(side="left", padx=20, pady=20)
+        chart_frame.pack(pady=5)
 
         ck.CTkLabel(
             chart_frame,
