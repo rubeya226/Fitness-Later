@@ -1,8 +1,9 @@
-from anyio import Path
+from pathlib import Path
 import customtkinter as ck
-from flask import app, json
+import json
 import shutil
-
+import time
+import os
 
 class Account_Page:
     def __init__(self, page, name, username, goal, planner, user, recreate_start_screen_func=None):
@@ -106,6 +107,18 @@ class Account_Page:
             new_name = name_entry.get()
             new_username = username_entry.get()
             new_goal = goal_entry.get("1.0", "end-1c")
+              
+            old_username = self.user.username
+            old_folder = Path(f'./data/{old_username}')
+            new_folder = Path(f'./data/{new_username}')
+            
+            if old_username != new_username:
+                if old_folder.exists():
+                    try:
+                        old_folder.rename(new_folder)
+                        print(f"Username changed. Directory renamed to '{new_folder}'")
+                    except OSError as e:
+                        print(f"Error renaming directory: {e}")
             
             self.name.configure(text=new_name)
             self.username.configure(text=new_username)
@@ -139,28 +152,41 @@ class Account_Page:
             
             button_frame = ck.CTkFrame(confirm, fg_color="transparent")
             button_frame.pack(pady=20)
-            
+
             def confirm_delete():
+                
                 username_to_delete = self.user.username
+                user_folder = Path(f'./data/{username_to_delete}')
                 
-                # Delete user's data folder
-                user_data_path = Path(f'./data/{username_to_delete}')
-                if user_data_path.exists():
-                    shutil.rmtree(user_data_path)
-                
-                #close dialogs
+                # 1. Destroy the UI tabs first to stop any background 
+                # refresh cycles or widget observers that might be touching files.
                 confirm.destroy()
                 dialog.destroy()
+
+                # 2. Force garbage collection or explicitly tell your components 
+                # to release files if you have a method for it.
+                # self.planner.close_files() <- If you implement this
                 
-                #destroy the main app and return to account selection
-                for widget in app.winfo_children():
-                    widget.destroy()
+                # 3. Use shutil.rmtree instead of individual os.remove calls.
+                # It is more robust for deleting directories.
+                import shutil
                 
+                # Give the OS a tiny heartbeat to release file locks
+                import time
+                time.sleep(0.1) 
+
+                try:
+                    shutil.rmtree(user_folder)
+                    print(f"Account {username_to_delete} deleted.")
+                except PermissionError:
+                    print("Still locked. Ensure all File objects are closed in Planner/User classes.")
+                           
+                self.planner = None
+                
+                #TODO FIX THIS
                 if self.recreate_start_screen_func:
                     self.recreate_start_screen_func()
-                    
-                print(f"Account '{username_to_delete}' deleted successfully")
-                    
+                        
             ck.CTkButton(button_frame, text="Cancel", command=confirm.destroy,
                         fg_color="gray").pack(side='left', padx=10)
             ck.CTkButton(button_frame, text="Delete Account", command=confirm_delete,
@@ -177,3 +203,49 @@ class Account_Page:
 
             
         
+        
+         # username_to_delete = self.user.username
+                # user_folder = Path(f'./data/{username_to_delete}')
+                # file_path1 = Path(f'./data/{username_to_delete}/account.json')
+                # file_path2 = Path(f'./data/{username_to_delete}/dynamic.json')
+                # file_path3 = Path(f'./data/{username_to_delete}/workouts.json')
+                
+                # self.planner.workouts.clear()
+                # self.planner.workouts = []
+                
+                # confirm.destroy()
+                # dialog.destroy()
+                
+                # for filepath in [file_path1, file_path2, file_path3]:
+                #     if filepath.exists():
+                #         try:
+                #             os.remove(filepath)
+                #             print(f"File '{filepath}' has been deleted successfully.")
+                #         except FileNotFoundError:
+                #             print(f"File '{filepath}' not found.")
+                #         except PermissionError:
+                #             print(f"Permission denied to delete the file '{filepath}'.")
+                #         except Exception as e:
+                #             print(f"Error occurred while deleting the file: {e}")
+                #     else:
+                #         print(f"File '{filepath}' does not exist.")
+              
+                # # try:
+                # #     shutil.rmtree(user_folder)
+                # #     print(f"Directory '{user_folder}' and its contents have been deleted successfully.")
+                # # except FileNotFoundError:
+                # #     print(f"Directory '{user_folder}' not found.")
+                # # except PermissionError:
+                # #     print(f"Permission denied to delete the directory '{user_folder}'.")
+                # # except Exception as e:
+                # #     print(f"Error occurred while deleting the directory: {e}")
+                # try:
+                #     os.rmdir(user_folder)
+                #     print(f"Directory '{user_folder}' removed successfully.")
+                # except FileNotFoundError:
+                #     print(f"Directory '{user_folder}' not found.")
+                # except PermissionError:
+                #     print(f"Permission denied to delete the directory '{user_folder}'.")
+                # except OSError as e:
+                #     print(f"Error occurred while deleting the directory: {e}")
+            
