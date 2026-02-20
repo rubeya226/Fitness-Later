@@ -58,6 +58,10 @@ class Catalog_Page:
 
             ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
 
+            if e.custom: 
+                ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
+
     def unrender_list(self):
         for w in self.main_frame.winfo_children():
             w.destroy()
@@ -198,7 +202,8 @@ class Catalog_Page:
         # automatically fills in exercise name, NEED TO FIX THIS (CANNOT EDIT NAME)
         title_label = ck.CTkLabel(window, text='Exercise', font=('Arial', 16, 'bold'))
         title_label.pack()
-        title = ck.CTkEntry(window, placeholder_text=e.name)
+        title = ck.CTkEntry(window) 
+        title.insert(0, e.name)
         title.pack()
 
         options = ['Arms', 'Chest', 'Core', 'Legs', 'Cardio']
@@ -211,26 +216,21 @@ class Catalog_Page:
 
         # display all tags
         for i, option in enumerate(options):
-            # go through current exercise tags
-            for t in e.tags:
-                if (t == 'on'):
-                    # automatically check
-                    var = ck.StringVar(value='on')
-                    checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
-                    checkbox.pack(side='left', padx=5)
-                    checkbox_vars.append(var)
-                else :
-                    var = ck.StringVar(value='off')
-                    checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
-                    checkbox.pack(side='left', padx=5)
-                    checkbox_vars.append(var)
+            initial_value = 'on' if option.lower() in [t.lower() for t in e.tags] else 'off'
+            var = ck.StringVar(value=initial_value)
+            checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
+            checkbox.pack(side='left')
+            checkbox_vars.append(var)
+
+
         global vars #make checkbox vars global to access in submit function
         vars = checkbox_vars
 
         # automatically fill description
         desc_label = ck.CTkLabel(window, text='Exercise Description', font=('Arial', 16, 'bold'))
         desc_label.pack()
-        desc = ck.CTkTextbox(window, placeholder_text=e.desc)
+        desc = ck.CTkTextbox(window)
+        desc.insert('0.0', e.desc)
         desc.pack()
 
         return window
@@ -240,10 +240,10 @@ class Catalog_Page:
     def edit_custom(self, exercise):
         # renders previously created exercise widget
         def submit(): # function for saving exercise, interaction with backend
-            if exercise.name.get() is None or exercise.name.get().strip() == '': # error is no name is provided
+            if exercise.name is None or exercise.name.strip() == '': # error is no name is provided
                 CTkMessagebox(window, title='Error', message='Please Enter A Title...', icon='cancel', option_1='OK')
             else:
-               # call edit_custom_exercise function from Catalog.py, return true if editted
+               # call edit_custom_exercise function from Catalog.py, return true if edited
                if self.catalog.edit_custom_exercise(exercise.name.get().strip(), get_checkboxes(), exercise.desc.get("1.0", "end-1c").strip()):
                    # close window
                    window.destroy()
@@ -266,7 +266,7 @@ class Catalog_Page:
         def delete_custom():
             if CTkMessagebox(title='Confirm Delete', message=f'Are you sure you want to delete {exercise.name}?', icon='warning', option_1='Yes', option_2='No').get() == 'Yes':
                 if self.catalog.delete_custom_exercise(exercise.name):
-                    #close windw 
+                    #close window 
                     window.destroy()
                 # update list and rerender 
                     self.list = self.catalog.static_exercises + self.catalog.custom_exercises
