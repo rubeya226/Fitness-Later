@@ -32,26 +32,30 @@ class Workouts_Page:
     
     def create_widgets(self):
         for w in self.planner.workouts:
-            if w.date_logged:
-                frame = ck.CTkFrame(self.logged_workouts_frame)
-                frame.pack(fill='x', padx=5, pady=5)
+            # each workout, show on "Workouts" side
+            frame = ck.CTkFrame(self.unlogged_workouts_frame)
+            frame.pack(fill='x', padx=5, pady=5)
 
-                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+            ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
 
-                # lambda functions to pass the given workout object to the functions
-                ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
-                ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
-                ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
+            # lambda functions to pass the given workout object to the functions
+            ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
+            ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
+            ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
-            if not w.date_logged:
-                frame = ck.CTkFrame(self.unlogged_workouts_frame)
-                frame.pack(fill='x', padx=5, pady=5)
+            # if there are any logged workouts, show on "Logged Workouts" side (with date logged)
+            if w.logged_workouts:
+                for logged_w in w.logged_workouts:
+                    frame = ck.CTkFrame(self.logged_workouts_frame)
+                    frame.pack(fill='x', padx=5, pady=5)
 
-                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
-                # lambda functions to pass the given workout object to the functions
-                ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
-                ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
-                ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
+                    ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=5)
+                    ck.CTkLabel(frame, text=f"Logged: {logged_w.date}", font=('Arial', 12)).pack(anchor='w', padx=5)   
+
+                    # lambda functions to pass the given workout object to the functions
+                    ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
+                    ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
+                    ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
     def edit_workout(self, w): # WILL BECOME OWN CLASS AT SOME POINT
         Edit_Workout_Window(w, self.planner, self)

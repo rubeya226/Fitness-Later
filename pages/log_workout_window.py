@@ -16,25 +16,22 @@ class Log_Workout_Window:
             self.window.title('Log Workout')
             self.window.grab_set()
 
-
             self.name_frame = ck.CTkFrame(self.window)
             self.name_frame.pack(fill='x', padx=10, pady=10)
 
-
-            self.name_label = ck.CTkLabel(self.name_frame, text='Workout Name:', font=('Arial', 16, 'bold'))
+            self.name_label = ck.CTkLabel(self.name_frame, text=f'Workout Name: {workout.name}', font=('Arial', 16, 'bold'))
             self.name_label.pack(side='left', padx=10)
 
-
-            # allow access to it when needed
-            self.name = ck.CTkEntry(self.name_frame)
-            self.name.insert(0, workout.name)
-            self.name.pack(side='left', padx=10)
+            # # allow access to it when needed
+            # self.name = ck.CTkEntry(self.name_frame)
+            # self.name.insert(0, workout.name)
+            # salf.name.configure(state='disabled')
+            # self.name.pack(side='left', padx=10)
 
 
             # frame for exercises
             self.exercises_frame = ck.CTkFrame(self.window)
             self.exercises_frame.pack(fill='x', padx=10, pady=10)
-
 
             self.exercises_label = ck.CTkLabel(self.exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
             self.exercises_label.pack(side='left', padx=10)
@@ -43,33 +40,28 @@ class Log_Workout_Window:
             # store entries
             self.entries = {}
 
-
             for exercise in workout.exercises:
                  row = ck.CTkFrame(self.exercises_frame)
                  row.pack(fill='x', pady=5)
 
-
                  label = ck.CTkLabel(row, text=exercise.name, font=('Arial',14))
                  label.pack(side='left', padx=10)
-                 
+
                  entry = ck.CTkEntry(row, width=80)
-                 entry.insert(0, "Sets")
+                 entry.insert(0, '0')
                  entry.pack(side='right', padx=10)
 
+                 sets_label = ck.CTkLabel(row, text='Sets:', font=('Arial', 14))
+                 sets_label.pack(side='right', padx=(10, 1))
 
                  self.entries[exercise.name] = entry
-
-
 
 
             self.buttons_frame = ck.CTkFrame(self.window)
             self.buttons_frame.pack(fill='x', padx=10, pady=10)
 
-
-           
             self.save_button = ck.CTkButton(self.buttons_frame, text='Save', command=self.save)
             self.save_button.pack(side='left')
-
 
             self.cancel_button = ck.CTkButton(self.buttons_frame, text='Cancel', command=self.window.destroy)
             self.cancel_button.pack(side='right')
