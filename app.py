@@ -82,19 +82,12 @@ def main():
     user = User(username=account_to_load['value'])
     user.load()
 
-    def refresh_on_tab_change():
-        current_tab = tabview.get()
 
-        if current_tab == 'Home':
-            home_page.create_workout_widgets()
-        elif current_tab == 'Account':
-            account_page.create_workout_widgets()
-            
     # Create tracker class
     tracking = Tracking()
     
     # create tabs
-    tabview = ck.CTkTabview(app, command=refresh_on_tab_change)
+    tabview = ck.CTkTabview(app)
     tabview.pack(fill='both', expand=True)
 
     home_page_tab = tabview.add("Home")
@@ -103,11 +96,21 @@ def main():
     catalog_page_tab = tabview.add("Catalog")
 
     # load each page from classes
-    home_page = Home_page(home_page_tab, planner)
-    workouts_page = Workouts_Page(workouts_page_tab, planner)
+    home_page = Home_page(home_page_tab, planner, tracking)
+    workouts_page = Workouts_Page(workouts_page_tab, planner, catalog)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner, user, recreate_start_screen_func=recreate_start_screen)
+    
+    def refresh_on_tab_change():
+        current_tab = tabview.get()
 
+        if current_tab == 'Home':
+            home_page.create_workout_widgets()
+        elif current_tab == 'Account':
+            account_page.create_workout_widgets()
+            
+    tabview.configure(command=refresh_on_tab_change)
+            
 
 #start screen to select account to load or create new account
 recreate_start_screen()
