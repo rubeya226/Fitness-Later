@@ -24,6 +24,17 @@ catalog = Catalog()
 catalog.load_static()
 
 def main():
+
+    def refresh_on_tab_change():
+        current_tab = tabview.get()
+
+        if current_tab == 'Home':
+            home_page.create_workout_widgets()
+        elif current_tab == 'Account':
+            account_page.create_workout_widgets()
+        elif current_tab == 'Workouts':
+            workouts_page.create_widgets()
+
     global catalog # get preloaded
     global account_to_load # get existing value
 
@@ -39,7 +50,7 @@ def main():
     tracking = Tracking()
     
     # create tabs
-    tabview = ck.CTkTabview(app)
+    tabview = ck.CTkTabview(app, command=refresh_on_tab_change)
     tabview.pack(fill='both', expand=True)
 
     home_page_tab = tabview.add("Home")
@@ -50,7 +61,7 @@ def main():
     # load each page from classes
     home_page = Home_page(home_page_tab, planner, tracking)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner)
-    workouts_page = Workouts_Page(workouts_page_tab, planner)
+    workouts_page = Workouts_Page(workouts_page_tab, planner, catalog)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)
 
 

@@ -95,12 +95,15 @@ class Planner:
     
     def add_workout(self, name, exercises, days, time, recurring):
         try:
+            if name is None or name == '':
+                return False
             w = None
             # if scheduling is provided add it
-            if days and time and recurring:
+            if days and time and recurring is not None:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=self.next_id, exercises=exercises, schedule=s)
-            w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+            else:
+                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
             self.next_id += 1
             self.workouts.append(w)
             self.count += 1
@@ -113,12 +116,15 @@ class Planner:
         
     def replace_workout(self, name, id, exercises, days, time, recurring):
         try:
+            if name is None or name == "":
+                return False
             w = None
             # if scheduling is provided add it
-            if days and time and recurring:
+            if days and time and recurring is not None:
                 s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
                 w = workout(name=name, id=id, exercises=exercises, schedule=s)
-            w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+            else: 
+                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
             
             # find and replace workout
             for i, w_c in enumerate(self.workouts):

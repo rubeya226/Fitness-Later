@@ -34,12 +34,16 @@ class Home_page:
     def refresh_list(self):
         self.workouts = self.planner.workouts
 
+    def unrender_widgets(self):
+        for w in self.workouts_frame.winfo_children():
+            w.destroy()
 
     def create_workout_widgets(self):
         self.refresh_list()
+        self.unrender_widgets()
         # display workouts in order of net up
         for w in self.planner.get_workouts_in_order():
-            if (not w.logged_workouts) or (w.schedule and w.schedule.is_recurring):
+            if len(w.date_logged) == 0 or w.schedule.is_recurring:
                 frame = ck.CTkFrame(self.workouts_frame)
                 frame.pack(fill='x',pady=10)
 
