@@ -19,15 +19,8 @@ class Log_Workout_Window:
             self.name_frame = ck.CTkFrame(self.window)
             self.name_frame.pack(fill='x', padx=10, pady=10)
 
-            self.name_label = ck.CTkLabel(self.name_frame, text=f'Workout Name: {workout.name}', font=('Arial', 16, 'bold'))
+            self.name_label = ck.CTkLabel(self.name_frame, text=f'{workout.name}', font=('Arial', 16, 'bold'))
             self.name_label.pack(side='left', padx=10)
-
-            # # allow access to it when needed
-            # self.name = ck.CTkEntry(self.name_frame)
-            # self.name.insert(0, workout.name)
-            # salf.name.configure(state='disabled')
-            # self.name.pack(side='left', padx=10)
-
 
             # frame for exercises
             self.exercises_frame = ck.CTkFrame(self.window)
@@ -36,25 +29,31 @@ class Log_Workout_Window:
             self.exercises_label = ck.CTkLabel(self.exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
             self.exercises_label.pack(side='left', padx=10)
 
-
             # store entries
             self.entries = {}
 
             for exercise in workout.exercises:
-                 row = ck.CTkFrame(self.exercises_frame)
-                 row.pack(fill='x', pady=5)
+                row = ck.CTkFrame(self.exercises_frame)
+                row.pack(fill='x', pady=5)
 
-                 label = ck.CTkLabel(row, text=exercise.name, font=('Arial',14))
-                 label.pack(side='left', padx=10)
+                label = ck.CTkLabel(row, text=exercise.name, font=('Arial',14))
+                label.pack(side='left', padx=10)
 
-                 entry = ck.CTkEntry(row, width=80)
-                 entry.insert(0, '0')
-                 entry.pack(side='right', padx=10)
+                sets_entry = ck.CTkEntry(row, width=80)
+                sets_entry.insert(0, '0')
+                sets_entry.pack(side='right', padx=10)
 
-                 sets_label = ck.CTkLabel(row, text='Sets:', font=('Arial', 14))
-                 sets_label.pack(side='right', padx=(10, 1))
+                sets_label = ck.CTkLabel(row, text='Sets:', font=('Arial', 14))
+                sets_label.pack(side='right', padx=(10, 1))
 
-                 self.entries[exercise.name] = entry
+                reps_entry = ck.CTkEntry(row, width=80)
+                reps_entry.insert(0, '0')
+                reps_entry.pack(side='right', padx=10)
+
+                reps_label = ck.CTkLabel(row, text='Reps:', font=('Arial', 14))
+                reps_label.pack(side='right', padx=(10, 1))
+
+                self.entries[exercise.name] = (sets_entry, reps_entry)
 
 
             self.buttons_frame = ck.CTkFrame(self.window)
@@ -68,26 +67,28 @@ class Log_Workout_Window:
 
 
 
-
         def save(self):
             today = date.today().isoformat()
 
             logged_exercises = []
 
-            for name, entry in self.entries.items():
-                value = entry.get().strip()
+            for name, entries in self.entries.items():
+                sets, reps = entries
+                sets_value = sets.get().strip()
+                reps_value = reps.get().strip()
                 sets_completed = 0
 
                 # check that entry was an integer
-                if not value.isdigit():
+                if not sets_value.isdigit() or not reps_value.isdigit():
                      CTkMessagebox(title="Invalid Input", message=f"'{name}' has a non-integer value.")
                      logged_exercises.clear()
                      return
             
-                sets_completed = int(value)
+                sets_completed = int(sets_value)
+                reps_completed = int(reps_value)
 
                 # check that entry is positive
-                if sets_completed < 0:
+                if sets_completed < 0 or reps_completed < 0:
                      CTkMessagebox(title="Invalid Input", message=f"'{name}' has a negative value.")
                      logged_exercises.clear()
                      return
@@ -96,17 +97,10 @@ class Log_Workout_Window:
                 logged_exercises.append(
                     logged_exercise(
                         name = name,
-                        sets_completed = sets_completed
+                        sets_completed = sets_completed,
+                        reps_completed = reps_completed
                     )
                 )
-
-            # create logged_workout_entry object and append to workout's logged_workout list
-            # self.workout.logged_workouts.append(
-            #      logged_workout_entry(
-            #           date = today,
-            #           exercises = logged_exercises
-            #      )
-            # )
 
             l = logged_workout_entry(
                  date = today,

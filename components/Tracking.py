@@ -57,7 +57,7 @@ class Tracking:
             for log in workout.logged_workouts:
 
                 # Convert log date string to datetime object
-                workout_date = datetime.strptime(log["date"], "%m/%d/%Y")
+                workout_date = datetime.strptime(log["date"], "%Y-%m-%d")
 
                 # Increment total completed workouts
                 self.workouts_complete_comp += 1

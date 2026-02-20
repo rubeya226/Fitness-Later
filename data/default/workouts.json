@@ -38,47 +38,25 @@
         "is_recurring": false,
         "is_active": true
       },
-      "notification": {
-        "enabled": true,
-        "minutes_before": 30
-      },
+      "notification": null,
       "logged_workouts": [
         {
-          "date": "2/18/2026",
+          "date": "2026-02-19",
           "exercises": [
             {
               "name": "Bench Press",
-              "sets_completed": 4
+              "sets_completed": 2,
+              "reps_completed": 4
             },
             {
               "name": "Pull-ups",
-              "sets_completed": 3
+              "sets_completed": 4,
+              "reps_completed": 10
             },
             {
               "name": "Test",
-              "sets_completed": 2
-            }
-          ]
-        },
-        {
-          "date": "2/15/2026",
-          "exercises": [
-            {
-              "name": "Bench Press",
-              "sets_completed": 3
-            },
-            {
-              "name": "Pull-ups",
-              "sets_completed": 3
-            }
-          ]
-        },
-        {
-          "date": "1/30/2026",
-          "exercises": [
-            {
-              "name": "Bench Press",
-              "sets_completed": 5
+              "sets_completed": 2,
+              "reps_completed": 5
             }
           ]
         }
@@ -104,26 +82,7 @@
         "is_active": true
       },
       "notification": null,
-      "logged_workouts": [
-        {
-          "date": "2/10/2026",
-          "exercises": [
-            {
-              "name": "Squats",
-              "sets_completed": 5
-            }
-          ]
-        },
-        {
-          "date": "1/20/2026",
-          "exercises": [
-            {
-              "name": "Squats",
-              "sets_completed": 4
-            }
-          ]
-        }
-      ]
+      "logged_workouts": []
     },
     {
       "name": "Test6",
@@ -185,25 +144,7 @@
         "is_active": true
       },
       "notification": null,
-      "logged_workouts": [
-        {
-          "date": "2/17/2026",
-          "exercises": [
-            {
-              "name": "Standing Oblique Crunch",
-              "sets_completed": 3
-            },
-            {
-              "name": "Crunches",
-              "sets_completed": 3
-            },
-            {
-              "name": "Burpees",
-              "sets_completed": 4
-            }
-          ]
-        }
-      ]
+      "logged_workouts": []
     },
     {
       "name": "test1",
@@ -236,21 +177,7 @@
       ],
       "schedule": null,
       "notification": null,
-      "logged_workouts": [
-        {
-          "date": "2/16/2026",
-          "exercises": [
-            {
-              "name": "Glute Bridge",
-              "sets_completed": 3
-            },
-            {
-              "name": "Pulse Squats",
-              "sets_completed": 3
-            }
-          ]
-        }
-      ]
+      "logged_workouts": []
     }
   ]
 }

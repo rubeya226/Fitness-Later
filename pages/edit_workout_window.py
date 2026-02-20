@@ -139,7 +139,7 @@ class Edit_Workout_Window:
                         )
                         exercises.append(p)
 
-                if self.planner.replace_workout(name, self.w.id, exercises, days, time, recurring):
+                if self.planner.replace_workout(name, self.w.id, exercises, days, time, recurring, self.w.logged_workouts):
                     # if saved clear window and rerender workouts
                     self.window.destroy()
                     self.page.remove_widgets()

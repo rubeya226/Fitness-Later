@@ -14,7 +14,7 @@ from components.User import User
 from pages.profile_create_topwindow import Profile_Creation
 
 app = ck.CTk()
-app.geometry('900x600')
+app.geometry('1600x800')
 app.title('MHT FitLater')
 # string of account to load (dict so that it can be passed as a reference)
 account_to_load = {'value': "default"}

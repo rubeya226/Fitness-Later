@@ -51,29 +51,27 @@ class Workouts_Page:
         unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Unlogged Workouts', font=('Arial', 16, 'bold'))
         unlogged_workouts_label.pack()
         for w in self.planner.workouts:
-            if w.date_logged and w.schedule.is_recurring == False:
+            if len(w.logged_workouts) > 0 and (w.schedule and w.schedule.is_recurring == False):
                 frame = ck.CTkFrame(self.logged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 
-            # lambda functions to pass the given workout object to the functions
-            ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
-            ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
-            ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(side='left')
 
-            # if there are any logged workouts, show on "Logged Workouts" side (with date logged)
-            if w.logged_workouts:
-                for logged_w in w.logged_workouts:
-                    frame = ck.CTkFrame(self.logged_workouts_frame)
-                    frame.pack(fill='x', padx=5, pady=5)
+                # lambda functions to pass the given workout object to the functions
+                ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
-            if not w.date_logged or w.schedule.is_recurring:
+            if len(w.logged_workouts) == 0 or (w.schedule and w.schedule.is_recurring):
                 frame = ck.CTkFrame(self.unlogged_workouts_frame, fg_color=('#cfcfcf','#333333'))
                 frame.pack(fill='x', padx=5, pady=5)
 
-                    # lambda functions to pass the given workout object to the functions
-                    ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
-                    ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
-                    ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(side='left')
+
+                # lambda functions to pass the given workout object to the functions
+                ck.CTkButton(frame, text='Log', width=50, command=lambda w=w: self.log_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkButton(frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
+                ck.CTkButton(frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
     def edit_workout(self, w): # WILL BECOME OWN CLASS AT SOME POINT
         Edit_Workout_Window(w, self.planner, self)
