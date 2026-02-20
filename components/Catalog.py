@@ -86,10 +86,9 @@ class Catalog:
             print(e)
             return False
 
-
-    # FUNCTION: edit_custom_exercise will edit a premade exercise
-    # PARAMETER: takes the catalog object, along with the new tags, & desc
-    def edit_custom_exercise(self, name, tags, desc):   
+    # FUNCTION: custom_getter(), find specific exercise object & returns it
+    # PARAMETER: takes string name of exercise 
+    def custom_getter(self, name):
         # grab exercise
         for e in self.custom_exercises:
             if (e.name.lower() ==  name.lower()):
@@ -98,6 +97,14 @@ class Catalog:
         # ensure that exercise has custom tag, return false if not custom
         if (exercise.custom == False):
             return False
+        
+        return exercise
+
+    # FUNCTION: edit_custom_exercise will edit a premade exercise
+    # PARAMETER: takes the catalog object, along with the new tags, & desc
+    def edit_custom_exercise(self, name, tags, desc):   
+        # get exercise object
+        exercise = self.custom_getter(name)
         
         # update info in list
         exercise.tags = tags,
@@ -110,15 +117,8 @@ class Catalog:
     # PARAMETER: takes the catalog object, exercise struct
     def delete_custom_exercise(self, name):
         try:
-            # grab exercise
-            for e in self.custom_exercises:
-                if (e.name.lower() ==  name.lower()):
-                    exercise = e
-
-            # ensure that exercise has custom tag, return false if not custom
-            if (exercise.custom == False):
-                return False
-            
+            # get exercise object
+            exercise = self.custom_getter(name)
             self.custom_exercises.pop(exercise)
         except Exception as e:  
             return False
