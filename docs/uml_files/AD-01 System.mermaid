@@ -1,0 +1,70 @@
+---
+title: TC-01 Workout Creation, Editing and Scheduling — System-Level Activity Diagram
+---
+
+flowchart TD
+
+    START([Start]) --> A 
+    subgraph UI ["User Interface"]
+
+        A[Display Workout Tab] 
+        A --> B[User clicks Create Workout] 
+        B --> F[Render empty workout window] 
+
+        F --> G[User enters name] 
+        G --> J[User selects day of week for schedule] 
+
+        J --> 1{ } 
+        1 --> AB 
+        1 --> AH 
+
+        AB[User Add Own Exercises] --> 2{ } 
+
+        AH[User clicks Generate Workout] 
+        AH --> AK[User selects Cardio tag and Clicks Generate] 
+        AK --> AM[Display generated exercise list] 
+        AM --> 2 
+
+        2 --> L[User clicks Save] 
+        AF[Display sorted list]
+        R[User Clicks Edit button]
+        R --> V[User adds exercise]
+        V --> X[User clicks Save]
+        AX[Display error message dialog]
+    end 
+
+    subgraph LOGIC ["Application Logic"]
+        H[Validate name not empty] 
+        H --> K[Validate workout not empty or invalid] 
+
+        K --> 3{ } 
+        3 -->|Valid| N 
+        3 -->|Invalid| AW 
+
+        N[Update in-memory workout list] 
+        N --> I[Store schedule preferences day of week, repeating flag] 
+
+        AW[Generate validation error\nWorkout must have at least one exercise] 
+    end 
+
+ 
+
+    subgraph DATA ["Data Layer"]
+        M[Save workout to file] 
+    end 
+
+    L --> H 
+    I --> M 
+    AW --> AX 
+    N --> AF 
+    X --> H 
+
+    AF --> END 
+    AX --> END 
+
+    style START fill:#1B4F72,color:#fff,stroke:#1B4F72 
+    style END fill:#1B4F72,color:#fff,stroke:#1B4F72 
+
+    style UI fill:#EAF4FB,stroke:#2E75B6,color:#1B2631
+    style LOGIC fill:#EAFAF1,stroke:#27AE60,color:#1B2631
+    style DATA fill:#FEF9E7,stroke:#F0AD4E,color:#1B2631 
