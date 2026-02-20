@@ -35,9 +35,6 @@ class Planner:
                     if load_workout.get('notification'):
                         new_notification = notifications(**load_workout['notification'])
 
-                    # new_logged_workouts = []
-                    # if load_workout.get('logged_workouts'):
-                    #     new_logged_workouts = []
 
                     new_workout = workout(
                         name = load_workout['name'],
@@ -49,7 +46,17 @@ class Planner:
 
                     # Load the workouts from the JSON data (Aiden changed this 
                     # for the tracking class)
-                    new_workout.logged_workouts = load_workout.get('logged_workouts', [])
+                    new_workout.logged_workouts = [
+                        logged_workout_entry(
+                            date=lw['date'],
+                            exercises=[logged_exercise(
+                                name=e['name'],
+                                sets_completed=e['sets_completed'],
+                                reps_completed=e['reps_completed']
+                            ) for e in lw['exercises']]
+                        )
+                        for lw in load_workout.get('logged_workouts', [])
+                    ]
 
                     self.workouts.append(new_workout)
             self.is_modified = False
@@ -152,7 +159,14 @@ class Planner:
                 logged_workouts=logged_workouts
                 )
             else: 
-                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
+                w = workout(
+                    name=name, 
+                id=id, 
+                exercises=exercises, 
+                schedule=None, 
+                notification=None, 
+                logged_workouts=logged_workouts
+                )
             
             # find and replace workout
             for i, w_c in enumerate(self.workouts):

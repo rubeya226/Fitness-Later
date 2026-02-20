@@ -88,7 +88,7 @@ class Tracking:
             for log in workout.logged_workouts:
 
                 # Convert log date string to datetime object
-                workout_date = datetime.strptime(log["date"], "%Y-%m-%d")
+                workout_date = datetime.strptime(log.date, "%Y-%m-%d")
 
                 # Increment total completed workouts
                 self.workouts_complete_comp += 1
@@ -98,14 +98,14 @@ class Tracking:
                     self.workouts_complete_week += 1
 
                 # Loop through exercises completed in this session
-                for logged_ex in log["exercises"]:
+                for logged_ex in log.exercises:
 
                     # Get number of sets completed for that exercise
-                    sets = logged_ex.get("sets_completed", 0)
-                    reps = logged_ex.get('reps_completed', 0)
+                    sets = logged_ex.sets_completed
+                    reps = logged_ex.reps_completed
 
                     # Get the name of the exercise
-                    exercise_name = logged_ex.get("name")
+                    exercise_name = logged_ex.name
 
                     # Find the original exercise definition to retrieve its tags
                     original_exercise = next(
