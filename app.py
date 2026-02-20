@@ -5,6 +5,7 @@ import customtkinter as ck
 from pathlib import Path
 from components.Planner import Planner
 from components.Catalog import Catalog
+from components.Tracking import Tracking
 from pages.home_page import Home_page
 from pages.account_page import Account_Page
 from pages.catalog_page import Catalog_Page
@@ -13,7 +14,7 @@ from components.User import User
 from pages.profile_create_topwindow import Profile_Creation
 
 app = ck.CTk()
-app.geometry('900x600')
+app.geometry('1600x800')
 app.title('MHT FitLater')
 # string of account to load (dict so that it can be passed as a reference)
 account_to_load = {'value': "default"}
@@ -46,6 +47,7 @@ def main():
     user.load()
 
     # Create tracker class
+    tracking = Tracking()
     
     # create tabs
     tabview = ck.CTkTabview(app, command=refresh_on_tab_change)
@@ -57,7 +59,7 @@ def main():
     catalog_page_tab = tabview.add("Catalog")
 
     # load each page from classes
-    home_page = Home_page(home_page_tab, planner)
+    home_page = Home_page(home_page_tab, planner, tracking)
     account_page = Account_Page(account_page_tab, user.name, user.username, user.goal, planner)
     workouts_page = Workouts_Page(workouts_page_tab, planner, catalog)
     catalog_page = Catalog_Page(catalog_page_tab, catalog)

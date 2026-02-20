@@ -32,9 +32,6 @@
           "reps": null
         }
       ],
-      "date_logged": [
-        "2/18/2026"
-      ],
       "schedule": {
         "days_of_week": "Tuesday",
         "time": "12:00",
@@ -83,7 +80,6 @@
           "reps": null
         }
       ],
-      "date_logged": [],
       "schedule": {
         "days_of_week": "Monday",
         "time": "1:00",
@@ -99,42 +95,53 @@
       "exercises": [
         {
           "name": "Standing Oblique Crunch",
-          "tags": [],
+          "tags": [
+            "Core"
+          ],
           "sets": null,
           "reps": null
         },
         {
           "name": "Diamond Push Ups",
-          "tags": [],
+          "tags": [
+            "Chest"
+          ],
           "sets": null,
           "reps": null
         },
         {
           "name": "Crunches",
-          "tags": [],
+          "tags": [
+            "Core"
+          ],
           "sets": null,
           "reps": null
         },
         {
           "name": "Burpees",
-          "tags": [],
+          "tags": [
+            "Cardio"
+          ],
           "sets": null,
           "reps": null
         },
         {
           "name": "Wall Push Ups",
-          "tags": [],
+          "tags": [
+            "Arms"
+          ],
           "sets": null,
           "reps": null
         },
         {
           "name": "Russian Twists",
-          "tags": [],
+          "tags": [
+            "Core"
+          ],
           "sets": null,
           "reps": null
         }
       ],
-      "date_logged": [],
       "schedule": {
         "days_of_week": "Tuesday",
         "time": "2:00",
