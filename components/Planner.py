@@ -39,10 +39,14 @@ class Planner:
                         name = load_workout['name'],
                         id = load_workout['id'],
                         exercises = new_exercises,
-                        date_logged = load_workout['date_logged'],
+                        date_logged = load_workout.get('date_logged', []),
                         schedule = new_schedule,
                         notification = new_notification
                     )
+
+                    # Load the workouts from the JSON data (Aiden changed this 
+                    # for the tracking class)
+                    new_workout.logged_workouts = load_workout.get('logged_workouts', [])
 
                     self.workouts.append(new_workout)
             self.is_modified = False

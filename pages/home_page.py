@@ -1,8 +1,10 @@
 import customtkinter as ck 
+import math 
 
 class Home_page:
-    def __init__(self,page, planner):
+    def __init__(self,page, planner, tracker):
         self.planner = planner
+        self.tracker = tracker
         self.workouts = planner.workouts
 
         # home frame to split page into sections
@@ -56,3 +58,170 @@ class Home_page:
                 # if scheduled display it
                 if w.schedule:
                    ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)
+        
+        # clear previous charts
+        for widget in self.tracking_frame.winfo_children():
+            widget.destroy()
+
+        self.tracker.calc(self.planner.workouts)
+
+        # Weekly Pie
+        self.draw_pie_chart(
+            self.tracking_frame,
+            {
+                "Upper Body": self.tracker.sets_upper_body_week,
+                "Lower Body": self.tracker.sets_lower_body_week,
+                "Core": self.tracker.sets_core_week,
+                "Arms": self.tracker.sets_arms_week,
+                "Cardio": self.tracker.sets_cardio_week
+            },
+            "Weekly Sets"
+        )
+
+        # All Time Pie
+        self.draw_pie_chart(
+            self.tracking_frame,
+            {
+                "Upper Body": self.tracker.sets_upper_body_comp,
+                "Lower Body": self.tracker.sets_lower_body_comp,
+                "Core": self.tracker.sets_core_comp,
+                "Arms": self.tracker.sets_arms_comp,
+                "Cardio": self.tracker.sets_cardio_comp
+            },
+            "All-Time Sets"
+            )
+
+    def draw_pie_chart(self, parent_frame, stats_dict, title):
+        """
+        Draw a pie chart using Tkinter Canvas (no external dependencies).
+
+        Parameters:
+            parent_frame (CTkFrame): Where the chart will be placed
+            stats_dict (dict): Category name → value mapping
+            title (str): Chart title
+        """
+
+        chart_frame = ck.CTkFrame(parent_frame)
+        chart_frame.pack(side="left", padx=20, pady=20)
+
+        ck.CTkLabel(
+            chart_frame,
+            text=title,
+            font=("Arial", 16, "bold")
+        ).pack(pady=5)
+
+        # Canvas dimensions
+        canvas_width = 400
+        canvas_height = 300
+
+        canvas = ck.CTkCanvas(
+            chart_frame,
+            width=canvas_width,
+            height=canvas_height,
+            bg="#2b2b2b",
+            highlightthickness=0
+        )
+        canvas.pack()
+
+        total = sum(stats_dict.values())
+
+        # If no data exists, display placeholder message
+        if total == 0:
+            canvas.create_text(
+                canvas_width / 2,
+                canvas_height / 2,
+                text="No Data",
+                fill="white",
+                font=("Arial", 14)
+            )
+            return
+
+        # Pie positioning
+        center_x = 140
+        center_y = canvas_height / 2
+        radius = 100
+
+        start_angle = 0
+
+        # Color palette for slices
+        colors = [
+            "#FF6B6B",
+            "#4ECDC4",
+            "#FFD93D",
+            "#1A535C",
+            "#6A4C93",
+            "#F25F5C",
+            "#247BA0"
+        ]
+
+        # -------- Draw Pie Slices --------
+        for i, (label, value) in enumerate(stats_dict.items()):
+
+            if value == 0:
+                continue
+
+            extent = (value / total) * 360
+            color = colors[i % len(colors)]
+
+            canvas.create_arc(
+                center_x - radius,
+                center_y - radius,
+                center_x + radius,
+                center_y + radius,
+                start=start_angle,
+                extent=extent,
+                fill=color,
+                outline="white"
+            )
+
+            # Calculate label position using trigonometry
+            mid_angle = start_angle + extent / 2
+            radians = math.radians(mid_angle)
+
+            label_radius = radius * 0.6
+
+            x = center_x + label_radius * math.cos(radians)
+            y = center_y - label_radius * math.sin(radians)
+
+            percentage = round((value / total) * 100)
+
+            # Draw percentage text
+            canvas.create_text(
+                x,
+                y,
+                text=f"{percentage}%",
+                fill="white",
+                font=("Arial", 10, "bold")
+            )
+
+            start_angle += extent
+
+        # -------- Draw Legend --------
+        legend_y = 20
+
+        for i, (label, value) in enumerate(stats_dict.items()):
+
+            if value == 0:
+                continue
+
+            color = colors[i % len(colors)]
+
+            canvas.create_rectangle(
+                canvas_width - 150,
+                legend_y,
+                canvas_width - 135,
+                legend_y + 15,
+                fill=color,
+                outline=""
+            )
+
+            canvas.create_text(
+                canvas_width - 130,
+                legend_y + 7,
+                anchor="w",
+                text=f"{label} ({value})",
+                fill="white",
+                font=("Arial", 10)
+            )
+
+            legend_y += 25
