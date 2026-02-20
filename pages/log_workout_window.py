@@ -39,6 +39,13 @@ class Log_Workout_Window:
                 label = ck.CTkLabel(row, text=exercise.name, font=('Arial',14))
                 label.pack(side='left', padx=10)
 
+                reps_entry = ck.CTkEntry(row, width=80)
+                reps_entry.insert(0, '0')
+                reps_entry.pack(side='right', padx=10)
+
+                reps_label = ck.CTkLabel(row, text='Reps:', font=('Arial', 14))
+                reps_label.pack(side='right', padx=(10, 1))
+                
                 sets_entry = ck.CTkEntry(row, width=80)
                 sets_entry.insert(0, '0')
                 sets_entry.pack(side='right', padx=10)
@@ -46,12 +53,6 @@ class Log_Workout_Window:
                 sets_label = ck.CTkLabel(row, text='Sets:', font=('Arial', 14))
                 sets_label.pack(side='right', padx=(10, 1))
 
-                reps_entry = ck.CTkEntry(row, width=80)
-                reps_entry.insert(0, '0')
-                reps_entry.pack(side='right', padx=10)
-
-                reps_label = ck.CTkLabel(row, text='Reps:', font=('Arial', 14))
-                reps_label.pack(side='right', padx=(10, 1))
 
                 self.entries[exercise.name] = (sets_entry, reps_entry)
 

@@ -99,10 +99,9 @@ class Edit_Workout_Window:
             self.render_scheduling()
 
 
-            self.buttons_frame = ck.CTkFrame(self.workout_tab)
+            self.buttons_frame = ck.CTkFrame(self.window)
             self.buttons_frame.pack(fill='x', padx=10, pady=10)
 
-            
             self.save_button = ck.CTkButton(self.buttons_frame, text='Save', command=self.save)
             self.save_button.pack(side='left')
 
@@ -112,10 +111,12 @@ class Edit_Workout_Window:
 
             # Logged Tab
 
-            # TODO convert array to tuple format
-            options = [f'{i+1}: {date}' for i, date in enumerate(w.date_logged)] if not len(w.date_logged) == 0 else ["No Logged Workouts"]
+            
+            options = [f'{i+1}: {log.date}' for i, log in enumerate(w.logged_workouts)] if not len(w.logged_workouts) == 0 else ["No Logged Workouts"]
             self.menu_frame = ck.CTkFrame(self.logged_tab)
             self.menu_frame.pack(fill='x')
+
+            self.entries = {}
 
             self.logged_menu = ck.CTkOptionMenu(self.menu_frame, values=options, command=self.render_logged)
             self.logged_menu.pack()
@@ -126,6 +127,7 @@ class Edit_Workout_Window:
 
         def save(self):
                 # get all values
+                self.flush_entries()
                 name = self.name.get().strip()
                 days = None
                 time = None
@@ -159,7 +161,28 @@ class Edit_Workout_Window:
                             reps=None
                         )
                         exercises.append(p)
+                
+                for index, exercise_entries in self.entries.items():
+                    workout_entry = self.w.logged_workouts[index]
+                    for e in workout_entry.exercises:
+                        if e.name in exercise_entries:
+                            sets_value, reps_value = exercise_entries[e.name]
 
+                            try:
+                                sets_completed = int(sets_value)
+                                reps_completed = int(reps_value)
+                            except ValueError:
+                                CTkMessagebox(title="Invalid Input", message=f"'{e.name}' has a non number value.")
+                                return
+
+                            # check that entries are positive
+                            if sets_completed < 0 or reps_completed < 0:
+                                CTkMessagebox(title="Invalid Input", message=f"'{e.name}' has a negative value.")
+                                return
+
+                            e.sets_completed = sets_completed
+                            e.reps_completed = reps_completed
+                            
                 if self.planner.replace_workout(name, self.w.id, exercises, days, time, recurring, self.w.logged_workouts):
                     # if saved clear window and rerender workouts
                     self.window.destroy()
@@ -235,40 +258,63 @@ class Edit_Workout_Window:
                         self.recurring_frame.destroy()
                         self.recurring_frame = None
 
+        def clear_logged_workout_section(self):
+             for w in self.logged_exercises_frame.winfo_children():
+                  w.destroy()
+
+        def flush_entries(self):
+            for index, exercise_entries in self.entries.items():
+                for e_name, entry in exercise_entries.items():
+                    if not isinstance(entry[0], str):  # only flush live widgets
+                        sets_entry, reps_entry = entry
+                        try:
+                            self.entries[index][e_name] = (sets_entry.get().strip(), reps_entry.get().strip())
+                        except Exception:
+                            pass
+
         def render_logged(self, date):
             if date == 'No Logged Workouts':
                 return
             else:
+                self.flush_entries()
+                self.clear_logged_workout_section()
                 index = int(date.split(':')[0]) - 1
+                workout_entry = self.w.logged_workouts[index]
+                exercises = workout_entry.exercises
 
-                name = ck.CTkLabel(self.logged_exercises_frame, text=f'{self.w.name}: {date.split(':')[1]}', font=('Arial', 16, 'bold'))
-                name.pack()
+                name = ck.CTkLabel(self.logged_exercises_frame, text=f'{self.w.name}: {workout_entry.date}', font=('Arial', 16, 'bold'))
+                name.pack(anchor='w')
 
-                
-                print(len(self.w.logged_workouts))
-                for e in self.w.logged_workouts[index]:
-                    frame = ck.CTkFrame(self.logged_exercises_frame)
-                    frame.pack(fill='x')
+                exercises_frame = ck.CTkFrame(self.logged_exercises_frame)
+                exercises_frame.pack(fill='x', padx=10, pady=10)
 
-                    e_name = ck.CTkLabel(frame, text=e.name)
-                    e_name.pack(side='left')
+                exercises_label = ck.CTkLabel(exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
+                exercises_label.pack(side='left', padx=10)
 
-                    sets_reps_frame = ck.CTkFrame(frame)
-                    sets_reps_frame.pack(side='left')
+                for e in exercises:
+                    row = ck.CTkFrame(exercises_frame)
+                    row.pack(fill='x', pady=5)
 
-                    sets = ck.CTkEntry(sets_reps_frame)
-                    sets.pack(side='left')
+                    label = ck.CTkLabel(row, text=e.name, font=('Arial',14))
+                    label.pack(side='left', padx=10)
 
-                    reps = ck.CTkEntry(sets_reps_frame)
-                    reps.pack(side='left')
+                    reps_entry = ck.CTkEntry(row, width=80)
+                    reps_entry.insert(0, e.reps_completed)
+                    reps_entry.pack(side='right', padx=10)
 
-                    def make_remove_command(f, entry):
-                        def remove():
-                            f.destroy()
-                            if entry in self.exercises_entries:
-                                self.exercises_entries.remove(entry)
-                        return remove
+                    reps_label = ck.CTkLabel(row, text='Reps:', font=('Arial', 14))
+                    reps_label.pack(side='right', padx=(10, 1))
+                    
+                    sets_entry = ck.CTkEntry(row, width=80)
+                    sets_entry.insert(0, e.sets_completed)
+                    sets_entry.pack(side='right', padx=10)
 
-                    remove_button = ck.CTkButton(frame, text='Remove', command=frame.destroy)
-                    remove_button.pack(side='right')
+                    sets_label = ck.CTkLabel(row, text='Sets:', font=('Arial', 14))
+                    sets_label.pack(side='right', padx=(10, 1))
+
+                    if index not in self.entries:
+                        self.entries[index] = {}
+                    self.entries[index][e.name] = (sets_entry, reps_entry)
+                   
+
 
