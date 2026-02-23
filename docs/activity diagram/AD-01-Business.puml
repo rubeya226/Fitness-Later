@@ -1,0 +1,39 @@
+@startuml
+title (TC-01) Workout Creation, Editing, and Scheduling — Business Level Activity Diagram
+
+start
+
+:User navigates to Workouts page;
+
+if () then (Create new workout  )
+
+    :Define workout details;
+
+    if (Generate suggested exercises?) then (Yes)
+        :Specify workout type;
+        :Generate suggested exercises;
+    else (No)
+    endif
+    
+    :Add or remove exercises;
+    
+    if (Schedule workout?) then (Yes)
+        :Define date, time, and recurrence;
+    else (No)
+    endif
+
+else (  Edit existing workout)
+
+    :Select existing workout;
+    :Update workout details (name, exercises) ;
+    
+    if (Reschedule workout?) then (Yes)
+        :Modify schedule details;
+    endif
+
+endif
+
+:Save workout;
+
+stop
+@enduml
