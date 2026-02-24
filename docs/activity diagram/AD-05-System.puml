@@ -1,0 +1,75 @@
+@startuml TC-05 Internal System Process Model 
+
+ 
+
+start 
+
+ 
+
+if (Account Exists?) then (Yes) 
+
+  :Load Account Data; 
+
+else (No) 
+
+  :Receive Account Data: 
+
+  Username, Name, Goals; 
+
+  while (Valid & Unique?) is (No) 
+
+    :Receive Account Data: 
+
+    Username, Name, Goals; 
+
+  endwhile (Yes) 
+
+  :Create Account in DB; 
+
+endif 
+
+ 
+
+:Display Profile; 
+
+:Navigate to Settings; 
+
+ 
+
+if (User Action?) then (Edit) 
+
+  :Receive Modified Data; 
+
+  while (Valid?) is (No) 
+
+    :Receive Modified Data; 
+
+  endwhile (Yes) 
+
+  :Update DB; 
+
+  :Navigate to Settings; 
+
+  detach 
+
+elseif (User Action?) then (Delete) 
+
+  if (Confirm Delete?) then (No) 
+
+    :Navigate to Settings; 
+
+    detach 
+
+  else (Yes) 
+
+    :Delete All User Data from DB; 
+
+    stop 
+
+  endif 
+
+endif 
+
+ 
+
+@enduml 
