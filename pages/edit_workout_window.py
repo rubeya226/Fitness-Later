@@ -13,6 +13,7 @@ class Edit_Workout_Window:
             self.window = ck.CTkToplevel()
             self.window.geometry('900x450')
             self.window.title('Edit Workout')
+            self.window.wait_visibility() 
             self.window.grab_set()
 
             self.tabview = ck.CTkTabview(self.window)

@@ -14,6 +14,7 @@ class Log_Workout_Window:
             self.window = ck.CTkToplevel()
             self.window.geometry('900x450')
             self.window.title('Log Workout')
+            self.window.wait_visibility() 
             self.window.grab_set()
 
             self.name_frame = ck.CTkFrame(self.window)

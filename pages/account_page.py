@@ -83,6 +83,7 @@ class Account_Page:
         dialog = ck.CTkToplevel(self.main_frame)
         dialog.title("Edit Account")
         dialog.geometry("400x450")
+        dialog.wait_visibility()
         dialog.grab_set()
         ck.CTkLabel(dialog, text="Edit Account", font=('Arial', 20, 'bold')).pack(pady=20)
         
@@ -145,6 +146,7 @@ class Account_Page:
             confirm = ck.CTkToplevel(dialog)
             confirm.title("Confirm Delete")
             confirm.geometry("350x200")
+            confirm.wait_visibility()
             confirm.grab_set()
             
             ck.CTkLabel(confirm, text="Are you sure you want to\ndelete your account?", 
