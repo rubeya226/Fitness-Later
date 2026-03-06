@@ -1,0 +1,101 @@
+@startuml 
+
+class Planner { 
+    +workouts : Workout[] 
+    +count : int 
+    +next_id : int 
+    +file_path : string 
+    +is_modified : bool 
+
+    +load(self) : bool 
+    +save(self) : bool 
+    +add_workout(workout) : int 
+    +remove_workout(id) : bool 
+    +update_workout(id, workout) : bool 
+    +get_logged_workouts(self) : list 
+    +get_non_logged_workout(self) : list 
+    +get_by_id(id) : Workout 
+}
+
+class Tracking {
+    +workouts_complete_week : int
+    +workouts_complete_comp : int
+
+    +sets_completed_week : int
+    +sets_completed_comp : int
+
+    +reps_completed_week : int
+    +reps_completed_comp : int
+
+    +sets_upper_body_week : int
+    +sets_lower_body_week : int
+    +sets_core_week : int
+    +sets_arms_week : int
+    +sets_cardio_week : int
+
+    +reps_upper_body_week : int
+    +reps_lower_body_week : int
+    +reps_core_week : int
+    +reps_arms_week : int
+    +reps_cardio_week : int
+
+    +sets_upper_body_comp : int
+    +sets_lower_body_comp : int
+    +sets_core_comp : int
+    +sets_arms_comp : int
+    +sets_cardio_comp : int
+
+    +reps_upper_body_comp : int
+    +reps_lower_body_comp : int
+    +reps_core_week : int 
+    +reps_arms_comp : int
+    +reps_cardipo_comp : int
+
+    +reset_weekly_stats(self) : void
+    +reset_all_time_stats(self) : void
+    +calc(self, workouts) : void
+}
+
+class Catalog { 
+  {field} +total_exercises : int 
+  {field} +static_exercises : raw_exercise[] 
+  {field} +static_count : int 
+  {field} +custom_exercises : raw_exercise[] 
+  {field} +custom_count : int 
+  {field} +file_path : string 
+
+  {method} +load_static() : bool 
+  {method} +load_custom() : bool 
+  {method} +create_custom_exercise() : bool 
+  {method} +save_custom() : bool 
+  {method} +edit_custom_exercise() : bool 
+  {method} +delete_custom_exercise() : bool 
+  {method} +generate_workout() : raw_exercise[] 
+  {method} +clear_custom() : void 
+} 
+
+class User { 
+    '==================== 
+    ' Attributes 
+    '==================== 
+    + name : String 
+    + username : String 
+    + goal : String 
+
+    '==================== 
+    ' Methods 
+    '==================== 
+    + create_profile(profile : User) : void 
+    + edit_profile(username : String) : void 
+    + delete_profile(username : String) : void 
+    + load(username : String) : User 
+    + save(username : String) : void 
+} 
+
+Tracking ..> Planner
+User *-- Catalog
+User *-- Planner
+User *-- Tracking
+Planner ..> Catalog
+
+@enduml
