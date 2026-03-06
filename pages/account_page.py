@@ -85,6 +85,8 @@ class Account_Page:
         dialog.geometry("400x450")
         dialog.wait_visibility()
         dialog.grab_set()
+        dialog.lift()
+        dialog.focus_force()
         ck.CTkLabel(dialog, text="Edit Account", font=('Arial', 20, 'bold')).pack(pady=20)
         
         # Name field
@@ -148,6 +150,8 @@ class Account_Page:
             confirm.geometry("350x200")
             confirm.wait_visibility()
             confirm.grab_set()
+            confirm.lift()
+            confirm.focus_force()   
             
             ck.CTkLabel(confirm, text="Are you sure you want to\ndelete your account?", 
                         font=('Arial', 16, 'bold'), text_color="red").pack(pady=30)
