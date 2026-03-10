@@ -126,7 +126,14 @@ class Planner:
                 )
 
             else:
-                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=[], notification=None, logged_workouts=[])
+                w = workout(name=name, 
+                            id=self.next_id, 
+                            exercises=exercises, 
+                            schedule=None, 
+                            notification=None, 
+                            logged_workouts=[]
+                            )
+                
             self.next_id += 1
             self.workouts.append(w)
             self.count += 1

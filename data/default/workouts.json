@@ -1,6 +1,6 @@
 {
-  "next_id": 6,
-  "count": 5,
+  "next_id": 7,
+  "count": 6,
   "workouts": [
     {
       "name": "Upper Body Strength",
@@ -110,6 +110,16 @@
               "name": "Squats",
               "sets_completed": 4,
               "reps_completed": 6
+            }
+          ]
+        },
+        {
+          "date": "2026-03-09",
+          "exercises": [
+            {
+              "name": "Squats",
+              "sets_completed": 5,
+              "reps_completed": 5
             }
           ]
         }
@@ -243,6 +253,24 @@
           "tags": [
             "Arms",
             "Core"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": null,
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "test3",
+      "id": 6,
+      "exercises": [
+        {
+          "name": "Push Up",
+          "tags": [
+            "Arms",
+            "Chest"
           ],
           "sets": null,
           "reps": null
