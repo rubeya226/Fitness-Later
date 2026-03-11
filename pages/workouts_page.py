@@ -5,6 +5,7 @@ from pages.edit_workout_window import Edit_Workout_Window
 from pages.edit_logged_workout_window import Edit_Logged_Workout_Window
 from pages.create_workout_window import Create_Workout_Window
 from pages.log_workout_window import Log_Workout_Window
+from datetime import datetime
 
 class Workouts_Page:
     def __init__(self, page, planner, catalog):
@@ -74,11 +75,12 @@ class Workouts_Page:
                     entry_frame = ck.CTkFrame(outer_frame, fg_color=('#b0b0b0', '#444444'))
                     entry_frame.pack(fill='x', padx=10, pady=(0,5))
 
-                    ck.CTkLabel(entry_frame, text=f"Logged: {logged_w.date}", font=('Arial', 12)).pack(side='left', padx=10)  
+                    date_str = datetime.strptime(logged_w.date, "%Y-%m-%d").strftime("%b. %d, %Y")
+                    ck.CTkLabel(entry_frame, text=f"Logged: {date_str}", font=('Arial', 12)).pack(side='left', padx=10)  
 
                     # lambda functions to pass the given workout object to the functions
                     ck.CTkButton(entry_frame, text='Edit', width=50, command=lambda w=w, logged_w=logged_w: self.edit_logged_workout(w, logged_w)).pack(side='right', padx=10, pady=5)
-                    ck.CTkButton(entry_frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
+                    ck.CTkButton(entry_frame, text='Delete', width=50, command=lambda w=w, logged_w=logged_w: self.delete_logged_workout(w, logged_w)).pack(side='right', padx=10, pady=5)
 
 
     def edit_workout(self, w): 
@@ -97,6 +99,14 @@ class Workouts_Page:
             self.create_widgets()
         else:
             CTkMessagebox(self.main_frame, title='Error', message='Error deleting workout', icon='cancel', option_1='OK')
+
+    def delete_logged_workout(self, w, logged_w):
+
+        if self.planner.delete_logged_workout(w, logged_w.logged_id):
+            self.remove_widgets()
+            self.create_widgets()
+        else:
+            CTkMessagebox(self.main_frame, title='Error', message='Error deleting logged workout', icon='cancel', option_1='OK')
 
     def add_workout(self):
         Create_Workout_Window(self.planner, self, self.catalog)

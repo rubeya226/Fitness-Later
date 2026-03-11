@@ -1,7 +1,7 @@
 import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
-
+from datetime import datetime
 
 class Edit_Logged_Workout_Window:
     def __init__(self, workout, logged_workout, planner, page):
@@ -21,7 +21,8 @@ class Edit_Logged_Workout_Window:
         self.name_frame = ck.CTkFrame(self.window)
         self.name_frame.pack(fill='x', padx=10, pady=10)
 
-        self.name_label = ck.CTkLabel(self.name_frame, text=f'{workout.name}: {logged_workout.date}', font=('Arial', 16, 'bold'))
+        date_str = datetime.strptime(logged_workout.date, "%Y-%m-%d").strftime("%b. %d, %Y")
+        self.name_label = ck.CTkLabel(self.name_frame, text=f'{workout.name}: {date_str}', font=('Arial', 16, 'bold'))
         self.name_label.pack(side='left', padx=10)
 
         # exercises
