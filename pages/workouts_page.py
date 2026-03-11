@@ -2,6 +2,7 @@ import customtkinter as ck
 from components.workout_structures import planned_exercise
 from CTkMessagebox import CTkMessagebox
 from pages.edit_workout_window import Edit_Workout_Window
+from pages.edit_logged_workout_window import Edit_Logged_Workout_Window
 from pages.create_workout_window import Create_Workout_Window
 from pages.log_workout_window import Log_Workout_Window
 
@@ -48,7 +49,7 @@ class Workouts_Page:
         logged_workouts_label = ck.CTkLabel(self.logged_workouts_frame, text='Logged Workouts', font=('Arial', 16, 'bold'))
         logged_workouts_label.pack()
 
-        unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Unlogged Workouts', font=('Arial', 16, 'bold'))
+        unlogged_workouts_label = ck.CTkLabel(self.unlogged_workouts_frame, text='Workouts', font=('Arial', 16, 'bold'))
         unlogged_workouts_label.pack()
         for w in self.planner.workouts:
             # each workout, show on "Workouts" side
@@ -76,12 +77,15 @@ class Workouts_Page:
                     ck.CTkLabel(entry_frame, text=f"Logged: {logged_w.date}", font=('Arial', 12)).pack(side='left', padx=10)  
 
                     # lambda functions to pass the given workout object to the functions
-                    ck.CTkButton(entry_frame, text='Edit', width=50, command=lambda w=w: self.edit_workout(w)).pack(side='right', padx=10, pady=5)
+                    ck.CTkButton(entry_frame, text='Edit', width=50, command=lambda w=w, logged_w=logged_w: self.edit_logged_workout(w, logged_w)).pack(side='right', padx=10, pady=5)
                     ck.CTkButton(entry_frame, text='Delete', width=50, command=lambda w=w: self.delete_workout(w)).pack(side='right', padx=10, pady=5)
 
 
-    def edit_workout(self, w): # WILL BECOME OWN CLASS AT SOME POINT
+    def edit_workout(self, w): 
         Edit_Workout_Window(w, self.planner, self)
+    
+    def edit_logged_workout(self, w, logged_w):
+        Edit_Logged_Workout_Window(w, logged_w, self.planner, self)
 
     def log_workout(self, w):
         Log_Workout_Window(w, self.planner, self)
