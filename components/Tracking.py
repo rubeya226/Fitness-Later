@@ -102,7 +102,7 @@ class Tracking:
 
                     # Get number of sets completed for that exercise
                     sets = logged_ex.sets_completed
-                    reps = logged_ex.reps_completed
+                    reps = logged_ex.reps_completed * sets
 
                     # Get the name of the exercise
                     exercise_name = logged_ex.name

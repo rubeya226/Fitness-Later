@@ -1,0 +1,38 @@
+@startuml
+title Business level Progress Display & Weekly Report
+
+start
+:Open application;
+:Click Home page tab;
+
+:Load workout history;
+:Calculate Weekly Report;
+:Calculate Comprehensive Report;
+:Any logged workouts?;
+
+if () then (yes)
+  :Display Weekly and Comprehensive reports;
+else (no)
+  :Display no logged workouts notice;
+endif
+
+if () then
+  :Navigate to workout selection page;
+
+  if () then
+    :Log workout;
+  elseif ()
+    :Edit workout;
+  else
+    :Delete workout;
+  endif
+
+  :Return to Home page;
+endif
+
+:Update stored workout history;
+:Recalculate Weekly and Comprehensive reports;
+:Display updated reports;
+
+stop
+@enduml
