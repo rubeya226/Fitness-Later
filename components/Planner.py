@@ -1,4 +1,4 @@
-from components.workout_structures import workout, planned_exercise, scheduled, notifications
+from components.workout_structures import workout, planned_exercise, scheduled, notifications, logged_exercise, logged_workout_entry
 from dataclasses import asdict
 import json
 from datetime import datetime
@@ -35,14 +35,28 @@ class Planner:
                     if load_workout.get('notification'):
                         new_notification = notifications(**load_workout['notification'])
 
+
                     new_workout = workout(
                         name = load_workout['name'],
                         id = load_workout['id'],
                         exercises = new_exercises,
-                        date_logged = load_workout['date_logged'],
                         schedule = new_schedule,
                         notification = new_notification
                     )
+
+                    # Load the workouts from the JSON data (Aiden changed this 
+                    # for the tracking class)
+                    new_workout.logged_workouts = [
+                        logged_workout_entry(
+                            date=lw['date'],
+                            exercises=[logged_exercise(
+                                name=e['name'],
+                                sets_completed=e['sets_completed'],
+                                reps_completed=e['reps_completed']
+                            ) for e in lw['exercises']]
+                        )
+                        for lw in load_workout.get('logged_workouts', [])
+                    ]
 
                     self.workouts.append(new_workout)
             self.is_modified = False
@@ -91,13 +105,35 @@ class Planner:
     
     def add_workout(self, name, exercises, days, time, recurring):
         try:
+            if name is None or name == '':
+                return False
             w = None
             # if scheduling is provided add it
             if days and time and recurring is not None:
-                s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
-                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=s)
+                s = scheduled(
+                days_of_week=days, 
+                time=time, 
+                is_recurring=recurring, 
+                is_active=True
+                )
+
+                w = workout(
+                name=name, 
+                id=self.next_id, 
+                exercises=exercises, 
+                schedule=s,
+                logged_workouts=[]
+                )
+
             else:
-                w = workout(name=name, id=self.next_id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+                w = workout(name=name, 
+                            id=self.next_id, 
+                            exercises=exercises, 
+                            schedule=None, 
+                            notification=None, 
+                            logged_workouts=[]
+                            )
+                
             self.next_id += 1
             self.workouts.append(w)
             self.count += 1
@@ -108,15 +144,36 @@ class Planner:
             print(e)
             return False
         
-    def replace_workout(self, name, id, exercises, days, time, recurring):
+    def replace_workout(self, name, id, exercises, days, time, recurring, logged_workouts):
         try:
+            if name is None or name == "":
+                return False
             w = None
             # if scheduling is provided add it
             if days and time and recurring is not None:
-                s = scheduled(days_of_week=days, time=time, is_recurring=recurring, is_active=True)
-                w = workout(name=name, id=id, exercises=exercises, schedule=s)
+                s = scheduled(
+                days_of_week=days, 
+                time=time, 
+                is_recurring=recurring, 
+                is_active=True
+                )
+
+                w = workout(
+                name=name, 
+                id=id, 
+                exercises=exercises, 
+                schedule=s,
+                logged_workouts=logged_workouts
+                )
             else: 
-                w = workout(name=name, id=id, exercises=exercises, schedule=None, date_logged=None, notification=None, logged_workouts=None)
+                w = workout(
+                    name=name, 
+                id=id, 
+                exercises=exercises, 
+                schedule=None, 
+                notification=None, 
+                logged_workouts=logged_workouts
+                )
             
             # find and replace workout
             for i, w_c in enumerate(self.workouts):
@@ -127,6 +184,17 @@ class Planner:
             self.is_modified = False
             return True
         except Exception as e:
+            return False
+    
+    def log_workout(self, id, user_logged):
+        try:
+            for w in self.workouts: 
+                if w.id == id: 
+                    w.logged_workouts.append(user_logged)
+                    break
+            self.save()
+            return True
+        except Exception as e: 
             return False
         
     def delete_workout(self, id):

@@ -1,0 +1,21 @@
+@startuml
+title Class Diagram - Planner
+
+class Planner {
+  +workouts : Workout[]
+  +count : int
+  +next_id : int
+  +file_path : string
+  +is_modified : bool
+
+  +load(self) : bool
+  +save(self) : bool
+  +add_workout(workout) : int
+  +remove_workout(id) : bool
+  +update_workout(id, workout) : bool
+  +get_logged_workouts(self) : list
+  +get_non_logged_workout(self) : list
+  +get_by_id(id) : Workout
+}
+
+@enduml

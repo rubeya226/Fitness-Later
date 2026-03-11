@@ -1,0 +1,38 @@
+@startuml
+title System-Level Activity Diagram (TC-04)
+' CS 361 - Aiden Rubey '
+
+start
+
+:User selects workout;
+:Check database for previous log;
+:previous log exists?;
+
+if () then (Yes)
+  :Retrieve last log values;
+  :Auto-fill form;
+else (No)
+  :Display empty form;
+endif
+
+repeat
+  :User submits workout data;
+  :Validate input (numeric, within constraints, non-negative);
+repeat while (Invalid input?)
+
+:Editing existing entry?;
+
+if () then (Yes)
+    :Overwrite existing log entry;
+else (No)
+    :Create new log entry;
+endif
+
+:Update cumulative totals;
+:Write updated data to file storage;
+:Refresh homepage statistics;
+
+
+stop
+
+@enduml

@@ -1,6 +1,7 @@
 from components.exercise_structures import raw_exercise
 from dataclasses import asdict
 import json
+import random
 
 class Catalog:
     def __init__(self):

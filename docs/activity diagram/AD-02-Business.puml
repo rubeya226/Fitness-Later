@@ -1,0 +1,49 @@
+@startuml
+
+start
+
+:User Requests the Catalog page;
+
+:User sorts exercises?;
+if () then (Yes)
+  :User selects tag;
+  :Exercises displayed by tag;
+else (No)
+endif
+
+:User searches by text?;
+if () then (Yes)
+  :User inputs text;
+  :Exercises displayed by search term;
+else (No)
+endif
+
+if () then (Add New Exercise)
+
+    :Enter exercise title, tags, and description;
+    :User creates the exercise?;
+    if () then (Yes)
+      :Exercise is created and in the catalog;
+    else (No)
+      :User cancels action;
+    endif
+
+else (Edit Existing Exercise)
+
+    :User enters new information;
+    :User saves changes?;
+    if () then (Yes)
+      :Exercise data is saved;
+    else (No)
+      :User deletes exercise?;
+      if() then (Yes)
+        :Exercise is removed from catalog;
+      else (No)
+        :User cancels action;
+      endif
+    endif
+
+endif
+
+end
+@enduml

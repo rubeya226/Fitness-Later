@@ -1,0 +1,31 @@
+@startuml
+(*) --> "user opens application"
+"user opens application" --> "Profile section page"
+
+if "new user" then
+  --> [yes] "Create Account"
+  "Create Account" --> "Enter Name"
+  "Enter Name" --> "Enter Username"
+  "Enter Username" --> "Enter Goals"
+  "Enter Goals" --> "save"
+  "save" --> "home page"
+else
+  --> [no] "Select Profile"
+  "Select Profile" --> "home page"
+endif
+
+"home page" --> "Account settings"
+
+"Account settings" --> "Edit account"
+"Edit account" --> "modify user input"
+"modify user input" --> "save"
+
+"Account settings" --> "Delete account"
+if "confirm" then
+  -->[ture] "Profile section page"
+  "Profile section page" --> (*)
+else
+  -->[false] "home page"
+  "home page" --> (*)
+endif
+@enduml
