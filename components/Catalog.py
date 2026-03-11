@@ -132,4 +132,25 @@ class Catalog:
     
         # save to JSON, passing error from save if needed
         return self.save_custom()
+
+
+    def generate_workout(self, tags, length):
+        possible_exercises = []
+        for e in self.custom_exercises + self.static_exercises:
+            if any(t in e.tags for t in tags):
+                possible_exercises.append(e)
+        
+        gen_workout = []
+        while len(gen_workout) < length:
+            if not possible_exercises:
+                break
+            rand = random.randrange(len(possible_exercises))
+            gen_workout.append(possible_exercises[rand])
+            possible_exercises.pop(rand)
+
+        return gen_workout
+    def clear_custom(self):
+        self.custom_exercises = []
+        self.custom_count = 0
+        self.file_path = './data/default/dynamic.json'
     
