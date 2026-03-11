@@ -73,6 +73,7 @@ class Catalog:
         return self.save_custom()
 
     def save_custom(self):
+        print(self.custom_exercises)
         try:
             # put list into json format
             e = {
@@ -107,9 +108,14 @@ class Catalog:
         exercise = self.custom_getter(name)
         
         # update info in list
-        exercise.tags = tags,
-        exercise.desc = desc
+        flat_tags = [t for sub in tags for t in (sub if isinstance(sub, list) else [sub])]        
+        if(tags != []):
+            exercise.tags = flat_tags
+        if(desc != ''):
+            exercise.desc = desc
     
+        exercise.custom = True
+
         # save, passing error from save if needed
         return self.save_custom()
     
@@ -119,9 +125,10 @@ class Catalog:
         try:
             # get exercise object
             exercise = self.custom_getter(name)
-            self.custom_exercises.pop(exercise)
+            self.custom_exercises.remove(exercise)
         except Exception as e:  
             return False
     
         # save to JSON, passing error from save if needed
         return self.save_custom()
+    

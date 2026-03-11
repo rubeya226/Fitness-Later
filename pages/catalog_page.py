@@ -244,7 +244,7 @@ class Catalog_Page:
                 CTkMessagebox(window, title='Error', message='Please Enter A Title...', icon='cancel', option_1='OK')
             else:
                # call edit_custom_exercise function from Catalog.py, return true if edited
-               if self.catalog.edit_custom_exercise(exercise.name.get().strip(), get_checkboxes(), exercise.desc.get("1.0", "end-1c").strip()):
+               if self.catalog.edit_custom_exercise(exercise.name.strip(), get_checkboxes(), exercise.desc.strip()):
                    # close window
                    window.destroy()
                    # update list and rerender 
@@ -278,9 +278,9 @@ class Catalog_Page:
         window = self.prev_custom_window(exercise.name) # render previous window with info
 
         # press save button to trigger submit() to access backend function to change list
-        save_button = ck.CTkButton(window, text='Save Exercise', command=submit).pack(pady=5)
-        cancel_button = ck.CTkButton(window, text='Cancel', command=window.destroy).pack(pady=5)
-        delete_button = ck.CTkButton(window, text='Delete Exercise', command=delete_custom).pack(pady=5)
+        self.save_button = ck.CTkButton(window, text='Save Exercise', command=submit).pack(pady=5)
+        self.cancel_button = ck.CTkButton(window, text='Cancel', command=window.destroy).pack(pady=5)
+        self.delete_button = ck.CTkButton(window, text='Delete Exercise', command=delete_custom).pack(pady=5)
 
     
     
