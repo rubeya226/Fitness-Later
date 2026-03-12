@@ -1,0 +1,23 @@
+@startuml UserClassDiagram
+title User Class Diagram
+
+class User {
+    '====================
+    ' Attributes
+    '====================
+    + name : String
+    + username : String
+    + goal : String
+
+    '====================
+    ' Methods
+    '====================
+    + create_profile(profile : User) : void
+    + edit_profile(username : String) : void
+    + delete_profile(username : String) : void
+    + load(username : String) : User
+    + save(username : String) : void
+}
+
+
+@enduml

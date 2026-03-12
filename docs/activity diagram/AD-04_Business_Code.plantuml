@@ -1,0 +1,30 @@
+@startuml
+title Business-Level Activity Diagram (TC-04)
+' CS 361 - Aiden Rubey
+
+start
+
+:User selects workout;
+:Workout logged before?;
+
+if () then (Yes)
+  :Display form with previous values auto-filled;
+else (No)
+  :Display empty logging form;
+endif
+
+:User enters workout data (reps, weight);
+:Editing previous entry?;
+
+if () then (Yes)
+  :Update existing workout log;
+else (No)
+  :Save new workout log;
+endif
+
+:Update progression statistics;
+:User views homepage statistics;
+
+stop
+
+@enduml
