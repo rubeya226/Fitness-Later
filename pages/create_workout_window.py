@@ -27,7 +27,7 @@ class Create_Workout_Window:
             self.name.pack(side='left', padx=10)
 
             self.exercises_frame = ck.CTkFrame(self.window)
-            self.exercises_frame.pack(fill='x', padx=10, pady=10)
+            self.exercises_frame.pack(fill='x', padx=10, pady=5)
 
             self.exercises_label = ck.CTkLabel(self.exercises_frame, text="Exercises:", font=('Arial', 16, 'bold'))
             self.exercises_label.pack(side='left', padx=10)
@@ -39,7 +39,7 @@ class Create_Workout_Window:
             self.add_exercises_button.pack(side='bottom')
 
             self.generate_button = ck.CTkButton(self.exercises_frame, text="Generate", command=self.generate_workout)
-            self.generate_button.pack(side='bottom')
+            self.generate_button.pack(side='bottom', pady=3)
 
             self.scheduling_frame = ck.CTkFrame(self.window)
             self.scheduling_frame.pack(fill='x', padx=10, pady=10)
@@ -118,10 +118,10 @@ class Create_Workout_Window:
 
     def add_e(self): # same as above but called by add button
             frame = ck.CTkFrame(self.exercises_frame)
-            frame.pack(fill='x')
+            frame.pack(fill='x', pady=3)
 
             e_name = ck.CTkEntry(frame, placeholder_text='Exercises name...')
-            e_name.pack(side='left')
+            e_name.pack(side='left', padx=5)
 
             options = ['Arms', 'Chest', 'Core', 'Legs', 'Cardio']
             checkbox_vars = []
@@ -138,7 +138,7 @@ class Create_Workout_Window:
             self.exercises_entries.append((e_name, checkbox_vars))
 
             remove_button = ck.CTkButton(frame, text='Remove', command=frame.destroy)
-            remove_button.pack(side='right')
+            remove_button.pack(side='right', pady=3)
 
     def render_scheduling(self):
             if self.scheduling_var.get() == 'on':

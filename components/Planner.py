@@ -13,6 +13,7 @@ class Planner:
         else:
             self.file_path = file_path
         self.next_id = 1
+        self.next_logged_id = 1
         self.is_modified = False
 
     def load(self):
@@ -22,6 +23,7 @@ class Planner:
                 
                 self.count = data['count']
                 self.next_id = data['next_id']
+                self.next_logged_id = data['next_logged_id']
                 
                 self.workouts = []
                 for load_workout in data['workouts']:
@@ -53,7 +55,8 @@ class Planner:
                                 name=e['name'],
                                 sets_completed=e['sets_completed'],
                                 reps_completed=e['reps_completed']
-                            ) for e in lw['exercises']]
+                            ) for e in lw['exercises']],
+                            logged_id=lw['logged_id']
                         )
                         for lw in load_workout.get('logged_workouts', [])
                     ]
@@ -68,6 +71,7 @@ class Planner:
         try:
             data = {
                 'next_id': self.next_id,
+                'next_logged_id': self.next_logged_id,
                 'count': self.count,
                 'workouts': [asdict(workout) for workout in self.workouts]
             }
@@ -186,11 +190,27 @@ class Planner:
         except Exception as e:
             return False
     
-    def log_workout(self, id, user_logged):
+    def log_workout(self, id, logged_w):
         try:
             for w in self.workouts: 
                 if w.id == id: 
-                    w.logged_workouts.append(user_logged)
+                    # assign logged_id and increment next_logged_id
+                    logged_w.logged_id = self.next_logged_id 
+                    self.next_logged_id += 1
+
+                    #append to list of logged workouts
+                    w.logged_workouts.append(logged_w)
+                    break
+            self.save()
+            return True
+        except Exception as e: 
+            return False
+        
+    def delete_logged_workout(self, w, logged_id):
+        try: 
+            for i, l in enumerate(w.logged_workouts):
+                if l.logged_id == logged_id: 
+                    w.logged_workouts.pop(i)
                     break
             self.save()
             return True
