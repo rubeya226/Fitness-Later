@@ -9,15 +9,6 @@
       ],
       "desc": "desc",
       "custom": true
-    },
-    {
-      "name": "test1",
-      "tags": [
-        "Chest",
-        "Cardio"
-      ],
-      "desc": "",
-      "custom": true
     }
   ]
 }

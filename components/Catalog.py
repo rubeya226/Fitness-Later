@@ -113,7 +113,8 @@ class Catalog:
         if(tags != []):
             exercise.tags = flat_tags
         if(desc != ''):
-            exercise.desc = desc
+            if(desc != exercise.desc):
+                exercise.desc = desc
     
         exercise.custom = True
 
