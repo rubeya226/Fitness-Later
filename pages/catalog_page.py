@@ -156,7 +156,6 @@ class Catalog_Page:
         window = ck.CTkToplevel()
         window.geometry('600x450')
         window.title('Create Exercise')
-        window.wait_visibility()
         window.grab_set()
 
         name_label = ck.CTkLabel(window, text='Enter a Title:', font=('Arial', 16, 'bold'))

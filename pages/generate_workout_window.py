@@ -10,10 +10,9 @@ class Generate_Workout_Window:
         self.window = ck.CTkToplevel()
         self.window.geometry('500x400')
         self.window.title("Generate Workout")
-        self.window.wait_visibility()
         self.window.grab_set()
 
-        self.length_label = ck.CTkLabel(self.window, text='Enter Length of Workout to Generate:', font=("Arial", 16, 'bold'))
+        self.length_label = ck.CTkLabel(self.window, text='Enter Number of Exercises to Generate:', font=("Arial", 16, 'bold'))
         self.length_label.pack()
 
         self.length = ck.CTkEntry(self.window, placeholder_text='Enter Number...')
