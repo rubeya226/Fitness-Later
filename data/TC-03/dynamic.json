@@ -1,0 +1,13 @@
+{
+  "exercises": [
+    {
+      "name": "Test Pushups",
+      "tags": [
+        "Arms",
+        "Chest"
+      ],
+      "desc": "Test exercise for TC-03",
+      "custom": true
+    }
+  ]
+}
