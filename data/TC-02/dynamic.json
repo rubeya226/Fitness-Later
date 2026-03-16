@@ -1,0 +1,13 @@
+{
+  "exercises": [
+    {
+      "name": "Pistol Squats",
+      "tags": [
+        "Core",
+        "Legs"
+      ],
+      "desc": "One legged squat.",
+      "custom": true
+    }
+  ]
+}
