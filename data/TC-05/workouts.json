@@ -1,0 +1,91 @@
+{
+  "next_id": 4,
+  "next_logged_id": 1,
+  "count": 3,
+  "workouts": [
+    {
+      "name": "Test Edit",
+      "id": 1,
+      "exercises": [
+        {
+          "name": "Push Ups",
+          "tags": [
+            "Arms",
+            "Chest",
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Sit Ups",
+          "tags": [
+            "Core"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Tuesday",
+        "time": "10:30 am",
+        "is_recurring": false,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "Test Reschedule",
+      "id": 2,
+      "exercises": [
+        {
+          "name": "Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Lunge",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Wednesday",
+        "time": "10:30 am",
+        "is_recurring": true,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": []
+    },
+    {
+      "name": "Test Delete",
+      "id": 3,
+      "exercises": [
+        {
+          "name": "Running",
+          "tags": [
+            "Cardio"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Sunday",
+        "time": "10:30 am",
+        "is_recurring": true,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": []
+    }
+  ]
+}
