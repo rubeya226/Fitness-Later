@@ -71,18 +71,48 @@ class Workouts_Page:
                 ck.CTkLabel(outer_frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=10, pady=5)
 
                 for logged_w in w.logged_workouts:
-                
                     entry_frame = ck.CTkFrame(outer_frame, fg_color=('#b0b0b0', '#444444'))
                     entry_frame.pack(fill='x', padx=10, pady=(0,5))
 
+                    header = ck.CTkFrame(entry_frame, fg_color='transparent')
+                    header.pack(fill='x', padx=2, pady=2)
+
+                    def make_toggle(parent, btn, exercises):
+                        is_open = False
+                        details_frame = None
+
+                        def toggle():
+                            nonlocal is_open, details_frame
+                            if is_open:
+                                details_frame.destroy()
+                                details_frame = None
+                                is_open = False
+                                btn.configure(text='▼')                            
+                            else:
+                                details_frame = ck.CTkFrame(parent, fg_color=('#a0a0a0', '#555555'))
+                                details_frame.pack(fill='x', padx=(40,5), pady=5)
+
+                                exercise_text = ""
+                                for e in exercises:
+                                    exercise_text += f"{e.name}: {e.sets_completed} sets x {e.reps_completed} reps\n"
+                                
+                                ck.CTkLabel(details_frame, text=exercise_text.strip(), font=('Arial', 11, 'italic'), justify='left').pack(anchor='w', padx=10, pady=5)
+
+                                is_open = True
+                                btn.configure(text='▲')
+
+                        return toggle
+
+                    toggle_btn = ck.CTkButton(header, text='▼', width=30, fg_color=('#a0a0a0', '#555555'))
+                    toggle_btn.configure(command=make_toggle(entry_frame, toggle_btn, logged_w.exercises))
+                    toggle_btn.pack(side='left', padx=5)
+
                     date_str = datetime.strptime(logged_w.date, "%Y-%m-%d").strftime("%b. %d, %Y")
-                    ck.CTkLabel(entry_frame, text=f"Logged: {date_str}", font=('Arial', 12)).pack(side='left', padx=10)  
+                    ck.CTkLabel(header, text=f"Logged: {date_str}", font=('Arial', 12, 'bold')).pack(side='left', padx=10)  
 
-                    # lambda functions to pass the given workout object to the functions
-                    ck.CTkButton(entry_frame, text='Edit', width=50, command=lambda w=w, logged_w=logged_w: self.edit_logged_workout(w, logged_w)).pack(side='right', padx=10, pady=5)
-                    ck.CTkButton(entry_frame, text='Delete', width=50, command=lambda w=w, logged_w=logged_w: self.delete_logged_workout(w, logged_w)).pack(side='right', padx=10, pady=5)
-
-
+                    ck.CTkButton(header, text='Edit', width=50, command=lambda w=w, logged_w=logged_w: self.edit_logged_workout(w, logged_w)).pack(side='right', padx=5, pady=5)
+                    ck.CTkButton(header, text='Delete', width=50, command=lambda w=w, logged_w=logged_w: self.delete_logged_workout(w, logged_w)).pack(side='right', padx=5, pady=5)
+            
     def edit_workout(self, w): 
         Edit_Workout_Window(w, self.planner, self, self.catalog)
     

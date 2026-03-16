@@ -1,5 +1,6 @@
 import customtkinter as ck 
 import math 
+from datetime import date, datetime
 
 class Home_page:
     def __init__(self,page, planner, tracker):
@@ -45,7 +46,7 @@ class Home_page:
         self.workouts_frame = ck.CTkScrollableFrame(self.main_frame)
         self.workouts_frame.grid(row=0, column=1, sticky='nsew', padx=10, pady=10)
 
-        self.workouts_frame_label = ck.CTkLabel(self.workouts_frame, text='Up Coming Workouts:', font=('Arial', 18, 'bold'))
+        self.workouts_frame_label = ck.CTkLabel(self.workouts_frame, text='Upcoming Workouts:', font=('Arial', 18, 'bold'))
         self.workouts_frame_label.pack(anchor='w', padx=10, pady=5)
 
         self.create_workout_widgets()
@@ -61,23 +62,47 @@ class Home_page:
     def create_workout_widgets(self):
         self.refresh_list()
         self.unrender_widgets()
-        # display workouts in order of net up
+
+        ck.CTkLabel(self.workouts_frame, text='Upcoming Workouts:', font=('Arial', 18, 'bold')).pack(anchor='w', padx=10, pady=5)
+
+        # get todays date and weekday
+        today = date.today().isoformat()
+        today_day = date.today().strftime('%A')
+
+        # display workouts in order of next up
         for w in self.planner.get_workouts_in_order():
             if len(w.logged_workouts) == 0 or w.schedule.is_recurring:
-                frame = ck.CTkFrame(self.workouts_frame)
-                frame.pack(fill='x',pady=10)
+                # check if workout w was scheduled for today and has been logged today
+                is_today = w.schedule and today_day.lower() in w.schedule.days_of_week.lower()
+                logged_today = any(lw.date == today for lw in w.logged_workouts)
 
-                frame.grid_propagate(False)
+                outer_frame = ck.CTkFrame(self.workouts_frame)
+                outer_frame.pack(fill='x',pady=5)
+                outer_frame.grid_propagate(False)
+                
+                ck.CTkLabel(outer_frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=(15, 10), pady=(5,2))
 
-                ck.CTkLabel(frame, text=w.name, font=('Arial', 16, 'bold')).pack(anchor='w', padx=10)
+                # if a workout hasn't been logged today, display the exercises to be completed
+                if not logged_today: 
+                    exercises_frame = ck.CTkFrame(outer_frame, fg_color=('#e0e0e0', '#444444'))
+                    exercises_frame.pack(fill='x', padx=10, pady=(0, 5))
+                    # display all exercises
+                    for e in w.exercises:
+                        ck.CTkLabel(exercises_frame, text=e.name).pack(anchor='w', padx=10)
 
-                # display all exercises
-                for e in w.exercises:
-                    ck.CTkLabel(frame, text=e.name).pack(anchor='w', padx=10)
+                date_frame = ck.CTkFrame(outer_frame, fg_color=('#b0b0b0', '#222222'))
+                date_frame.pack(fill='x', padx=10, pady=(0, 10))
 
+                # will be displayed if the workout was scheduled for today
+                date_text = ""
+                if is_today: date_text += "TODAY: "
+                
                 # if scheduled display it
                 if w.schedule:
-                   ck.CTkLabel(frame, text=w.schedule.days_of_week+', '+w.schedule.time).pack(anchor='w', padx=10)
+                    ck.CTkLabel(date_frame, text=date_text+w.schedule.days_of_week+', '+w.schedule.time).pack(side='left', padx=(10,0))
+                    # if scheduled today, display that it has been completed 
+                    if logged_today:
+                        ck.CTkLabel(date_frame, text=' --  (Completed)', font=('Arial', 14, 'italic')).pack(side='left', padx=(0,10))
         
         # clear previous charts
         for frame in [self.week_times_reps, self.all_times_reps, self.week_times_sets, self.all_times_sets]:
