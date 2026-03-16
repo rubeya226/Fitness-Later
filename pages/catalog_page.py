@@ -70,6 +70,7 @@ class Catalog_Page:
     def filter_search(self, tag):
         self.refresh_list() # update list for changes
         self.unrender_list() # clear current array
+        self.main_frame._parent_canvas.yview_moveto(0)
         if tag == 'All': # render all
             self.create_exercise_widgets()
         elif tag == 'Custom': # render custom
@@ -88,6 +89,9 @@ class Catalog_Page:
                     ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                     ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                    
+                    ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                     i += 1
         else: # render by tag
             i = 0
@@ -105,11 +109,16 @@ class Catalog_Page:
                     ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                     ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                    
+                    if e.custom:
+                        ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                     i += 1
     
     def search(self):
         self.refresh_list()
         self.unrender_list()
+        self.main_frame._parent_canvas.yview_moveto(0)
         string = self.search_box.get().strip() # search query
         i = 0
         for e in self.list:
@@ -126,6 +135,10 @@ class Catalog_Page:
                 ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                 ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+
+                if e.custom:
+                    ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                 i += 1
 
 
