@@ -120,7 +120,6 @@ class Create_Workout_Window:
         window = ck.CTkToplevel()
         window.geometry('400x500')
         window.title('Add Exercise')
-        window.wait_visibility()
         window.grab_set()
 
         # search bar, tag filter, and search button
