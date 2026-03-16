@@ -84,7 +84,7 @@ class Workouts_Page:
 
 
     def edit_workout(self, w): 
-        Edit_Workout_Window(w, self.planner, self)
+        Edit_Workout_Window(w, self.planner, self, self.catalog)
     
     def edit_logged_workout(self, w, logged_w):
         Edit_Logged_Workout_Window(w, logged_w, self.planner, self)

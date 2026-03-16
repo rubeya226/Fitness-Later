@@ -115,29 +115,69 @@ class Create_Workout_Window:
             else:
                 CTkMessagebox(self.window, title='Error', message='Error saving workout', icon='cancel', option_1='OK')
 
-    def add_e(self): # same as above but called by add button
-            frame = ck.CTkFrame(self.exercises_frame)
-            frame.pack(fill='x', pady=3)
+    def add_e(self):
+        # popup window for searching and selecting an exercise from the catalog
+        window = ck.CTkToplevel()
+        window.geometry('400x500')
+        window.title('Add Exercise')
+        window.wait_visibility()
+        window.grab_set()
 
-            e_name = ck.CTkEntry(frame, placeholder_text='Exercises name...')
-            e_name.pack(side='left', padx=5)
+        # search bar, tag filter, and search button
+        search_frame = ck.CTkFrame(window)
+        search_frame.pack(fill='x', padx=10, pady=10)
 
-            options = ['Arms', 'Chest', 'Core', 'Legs', 'Cardio']
-            checkbox_vars = []
+        search_entry = ck.CTkEntry(search_frame, placeholder_text='Search exercises...')
+        search_entry.pack(side='left', padx=(0, 5), fill='x', expand=True)
 
-            tags_frame = ck.CTkFrame(frame)
-            tags_frame.pack(side='left')
+        tag_var = ck.StringVar(value='All')
+        tag_menu = ck.CTkOptionMenu(search_frame, values=['All', 'Arms', 'Chest', 'Core', 'Legs', 'Cardio'], variable=tag_var)
+        tag_menu.pack(side='left', padx=(0, 5))
 
-            for i, option in enumerate(options):
-                var = ck.StringVar(value='off')
-                checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
-                checkbox.pack(side='left')
-                checkbox_vars.append(var)
+        search_button = ck.CTkButton(search_frame, text='Search', width=70, command=lambda: render_results())
+        search_button.pack(side='left')
+
+        # scrollable frame to display search results
+        results_frame = ck.CTkScrollableFrame(window)
+        results_frame.pack(fill='both', expand=True, padx=10, pady=5)
+
+        all_exercises = self.catalog.static_exercises + self.catalog.custom_exercises
+
+        def render_results():
+            # clear previous results
+            for w in results_frame.winfo_children():
+                w.destroy()
             
-            self.exercises_entries.append((e_name, checkbox_vars))
+            # get the text from search bar and exercise tag
+            search_text = search_entry.get().strip()
+            selected_tag = tag_var.get()
 
-            remove_button = ck.CTkButton(frame, text='Remove', command=frame.destroy)
-            remove_button.pack(side='right', pady=3)
+            # filter by name and tag and display matching exercises
+            for e in all_exercises:
+                name_match = search_text.lower() in e.name.lower()
+                tag_match = selected_tag == 'All' or selected_tag.lower() in [t.lower() for t in e.tags]
+                if name_match and tag_match:
+                    row = ck.CTkFrame(results_frame)
+                    row.pack(fill='x', pady=2)
+                    ck.CTkLabel(row, text=e.name, font=('Arial', 13)).pack(side='left', padx=10)
+                    tags = ', '.join(e.tags)
+                    ck.CTkLabel(row, text=f'({tags})', font=('Arial', 13, 'italic')).pack(side='left')
+                    ck.CTkButton(row, text='Add', width=50, command=lambda e=e: select(e, window)).pack(side='right', padx=5)
+
+        # display the selected exercise and close the popup window
+        def select(e, w):
+            self.display_exercise(e.name, e.tags)
+            w.destroy()
+
+        render_results()
+
+        # display a blank exercise and close the popup window
+        def add_blank_e(w):
+            self.display_exercise('', [])
+            w.destroy()
+        
+        ck.CTkButton(window, text='Add Blank Exercise', command=lambda: add_blank_e(window)).pack(pady=5)
+        ck.CTkButton(window, text='Cancel', command=window.destroy).pack(pady=5)
 
     def render_scheduling(self):
             if self.scheduling_var.get() == 'on':
@@ -181,40 +221,39 @@ class Create_Workout_Window:
                     self.recurring_frame = None
     
     def generate_workout_callback(self, exercises):
-        self.options = ['Arms', 'Chest', 'Core', 'Legs', 'Cardio']
-        for e in exercises:
-            frame = ck.CTkFrame(self.exercises_frame)
-            frame.pack(fill='x')
+        for e in exercises: 
+            self.display_exercise(e.name, e.tags)
 
-            e_name = ck.CTkEntry(frame)
-            e_name.insert(0,e.name)
-            e_name.pack(side='left')
+    def display_exercise(self, name, tags):
+        frame = ck.CTkFrame(self.exercises_frame)
+        frame.pack(fill='x', pady=3)
 
-            checkbox_vars = []
+        e_name = ck.CTkEntry(frame)
+        e_name.insert(0, name)
+        e_name.pack(side='left', padx=5)
 
-            tags_frame = ck.CTkFrame(frame)
-            tags_frame.pack(side='left')
+        checkbox_vars = []
+        tags_frame = ck.CTkFrame(frame)
+        tags_frame.pack(side='left')
 
-            # display all check boxes
-            for i, option in enumerate(self.options):
-                initial_value = 'on' if option.lower() in [t.lower() for t in e.tags] else 'off'
-                var = ck.StringVar(value=initial_value)
-                checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
-                checkbox.pack(side='left')
-                checkbox_vars.append(var)
+        for i, option in enumerate(self.options):
+            initial_value = 'on' if option.lower() in [t.lower() for t in tags] else 'off'
+            var = ck.StringVar(value=initial_value)
+            checkbox = ck.CTkCheckBox(tags_frame, text=option, variable=var, onvalue='on', offvalue='off')
+            checkbox.pack(side='left')
+            checkbox_vars.append(var)
 
-            self.exercises_entries.append((e_name, checkbox_vars))
+        self.exercises_entries.append((e_name, checkbox_vars))
 
-            def make_remove_command(f, entry):
-                def remove():
-                    f.destroy()
-                    if entry in self.exercises_entries:
-                        self.exercises_entries.remove(entry)
-                return remove
+        def make_remove_command(f, entry):
+            def remove():
+                f.destroy()
+                if entry in self.exercises_entries:
+                    self.exercises_entries.remove(entry)
+            return remove
 
-            remove_button = ck.CTkButton(frame, text='Remove', command=make_remove_command(frame, (e_name, checkbox_vars)))
-            remove_button.pack(side='right')
-
+        remove_button = ck.CTkButton(frame, text='Remove', command=make_remove_command(frame, (e_name, checkbox_vars)))
+        remove_button.pack(side='right')
 
     def generate_workout(self):
         Generate_Workout_Window(self.catalog, self.generate_workout_callback) #add parameters
