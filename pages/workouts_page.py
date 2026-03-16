@@ -114,7 +114,7 @@ class Workouts_Page:
                     ck.CTkButton(header, text='Delete', width=50, command=lambda w=w, logged_w=logged_w: self.delete_logged_workout(w, logged_w)).pack(side='right', padx=5, pady=5)
             
     def edit_workout(self, w): 
-        Edit_Workout_Window(w, self.planner, self)
+        Edit_Workout_Window(w, self.planner, self, self.catalog)
     
     def edit_logged_workout(self, w, logged_w):
         Edit_Logged_Workout_Window(w, logged_w, self.planner, self)
