@@ -1,0 +1,88 @@
+{
+  "next_id": 7,
+  "next_logged_id": 6,
+  "count": 4,
+  "workouts": [
+    {
+      "name": "Upper Body Strength",
+      "id": 1,
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "tags": [
+            "Chest"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Pull-ups",
+          "tags": [
+            "Arms"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Tuesday",
+        "time": "12:00",
+        "is_recurring": false,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": [
+        {
+          "date": "2026-03-10",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets_completed": 2,
+              "reps_completed": 5
+            },
+            {
+              "name": "Pull-ups",
+              "sets_completed": 2,
+              "reps_completed": 5
+            }
+          ],
+          "logged_id": 4
+        }
+      ]
+    },
+    {
+      "name": "Leg Day",
+      "id": 2,
+      "exercises": [
+        {
+          "name": "Squats",
+          "tags": [
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": {
+        "days_of_week": "Monday",
+        "time": "1:00",
+        "is_recurring": true,
+        "is_active": true
+      },
+      "notification": null,
+      "logged_workouts": [
+        {
+          "date": "2026-03-09",
+          "exercises": [
+            {
+              "name": "Squats",
+              "sets_completed": 3,
+              "reps_completed": 5
+            }
+          ],
+          "logged_id": 5
+        }
+      ]
+    }
+  ]
+}
