@@ -102,11 +102,20 @@ class Catalog:
         
         return exercise
 
-    # FUNCTION: edit_custom_exercise will edit a premade exercise
+    # FUNCTION: edit_custom_exercise will edit a made exercise
     # PARAMETER: takes the catalog object, along with the new tags, & desc
-    def edit_custom_exercise(self, name, tags, desc):   
+    def edit_custom_exercise(self, name, new_name, tags, desc):   
         # get exercise object
         exercise = self.custom_getter(name)
+        if not exercise:
+            return False
+        
+        if new_name != '' and new_name.lower() != name.lower():
+            for e in self.custom_exercises:
+                if e.name.lower() == new_name.lower():
+                    return False 
+            exercise.name = new_name
+        
         
         # update info in list
         flat_tags = [t for sub in tags for t in (sub if isinstance(sub, list) else [sub])]        
