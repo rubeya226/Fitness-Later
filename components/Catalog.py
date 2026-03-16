@@ -74,7 +74,6 @@ class Catalog:
         return self.save_custom()
 
     def save_custom(self):
-        print(self.custom_exercises)
         try:
             # put list into json format
             e = {
