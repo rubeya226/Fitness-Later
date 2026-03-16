@@ -70,6 +70,7 @@ class Catalog_Page:
     def filter_search(self, tag):
         self.refresh_list() # update list for changes
         self.unrender_list() # clear current array
+        self.main_frame._parent_canvas.yview_moveto(0)
         if tag == 'All': # render all
             self.create_exercise_widgets()
         elif tag == 'Custom': # render custom
@@ -88,6 +89,9 @@ class Catalog_Page:
                     ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                     ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                    
+                    ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                     i += 1
         else: # render by tag
             i = 0
@@ -105,11 +109,16 @@ class Catalog_Page:
                     ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                     ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+                    
+                    if e.custom:
+                        ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                     i += 1
     
     def search(self):
         self.refresh_list()
         self.unrender_list()
+        self.main_frame._parent_canvas.yview_moveto(0)
         string = self.search_box.get().strip() # search query
         i = 0
         for e in self.list:
@@ -126,6 +135,10 @@ class Catalog_Page:
                 ck.CTkLabel(frame, text=f'('+','.join(e.tags)+')', justify='left').pack(anchor='w', padx=5)
 
                 ck.CTkLabel(frame, justify='left', wraplength=700, text=e.desc).pack(anchor='w', padx=5)
+
+                if e.custom:
+                    ck.CTkButton(frame, text="Edit", command=lambda e=e: self.edit_custom(e)).pack(side='right')
+
                 i += 1
 
 
@@ -156,7 +169,6 @@ class Catalog_Page:
         window = ck.CTkToplevel()
         window.geometry('600x450')
         window.title('Create Exercise')
-        window.wait_visibility()
         window.grab_set()
 
         name_label = ck.CTkLabel(window, text='Enter a Title:', font=('Arial', 16, 'bold'))
@@ -234,18 +246,22 @@ class Catalog_Page:
         desc.insert('0.0', e.desc)
         desc.pack()
 
-        return window
+        return window, title, desc
 
 
     # FUNCTION: edit_custom exercise front end, take in info
     def edit_custom(self, exercise):
         # renders previously created exercise widget
         def submit(): # function for saving exercise, interaction with backend
-            if exercise.name is None or exercise.name.strip() == '': # error is no name is provided
+            new_name = title.get().strip()
+            new_desc = desc.get("1.0", "end-1c").strip()
+
+            if not new_name:
                 CTkMessagebox(window, title='Error', message='Please Enter A Title...', icon='cancel', option_1='OK')
+        
             else:
                # call edit_custom_exercise function from Catalog.py, return true if edited
-               if self.catalog.edit_custom_exercise(exercise.name.strip(), get_checkboxes(), exercise.desc.strip()):
+               if self.catalog.edit_custom_exercise(exercise.name.strip(), new_name, get_checkboxes(), new_desc):
                    # close window
                    window.destroy()
                    # update list and rerender 
@@ -276,7 +292,7 @@ class Catalog_Page:
                 else:
                     CTkMessagebox(title='Error', message=f'Error deleting {exercise.name}.', icon='cancel', option_1='OK')
 
-        window = self.prev_custom_window(exercise.name) # render previous window with info
+        window, title, desc = self.prev_custom_window(exercise.name) # render previous window with info
 
         # press save button to trigger submit() to access backend function to change list
         self.save_button = ck.CTkButton(window, text='Save Exercise', command=submit).pack(pady=5)

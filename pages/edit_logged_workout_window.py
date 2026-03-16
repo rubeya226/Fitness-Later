@@ -14,7 +14,6 @@ class Edit_Logged_Workout_Window:
         self.window = ck.CTkToplevel()
         self.window.geometry('900x450')
         self.window.title('Edit Logged Workout')
-        self.window.wait_visibility() 
         self.window.grab_set()
 
         # title
