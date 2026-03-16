@@ -30,7 +30,7 @@ class logged_exercise:
 class logged_workout_entry:
     date: str
     exercises: List[logged_exercise]
-
+    logged_id: int = 0
 
 @dataclass
 class workout:

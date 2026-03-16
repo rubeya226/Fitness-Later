@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1526px" preserveAspectRatio="none" style="width:537px;height:1526px;background:#FFFFFF;" version="1.1" viewBox="0 0 537 1526" width="537px" zoomAndPan="magnify"><defs/><g><!--MD5=[3eb6b6fb9e272f5bf8108fb76cc59300]
+class Planner--><g id="elem_Planner"><rect codeLine="1" fill="#F1F1F1" height="259.8594" id="Planner" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="267" x="94.7" y="923"/><ellipse cx="197.95" cy="939" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M200.9188,944.6406 Q200.3406,944.9375 199.7,945.0781 Q199.0594,945.2344 198.3563,945.2344 Q195.8563,945.2344 194.5281,943.5938 Q193.2156,941.9375 193.2156,938.8125 Q193.2156,935.6875 194.5281,934.0313 Q195.8563,932.375 198.3563,932.375 Q199.0594,932.375 199.7,932.5313 Q200.3563,932.6875 200.9188,932.9844 L200.9188,935.7031 Q200.2938,935.125 199.7,934.8594 Q199.1063,934.5781 198.4813,934.5781 Q197.1375,934.5781 196.45,935.6563 Q195.7625,936.7188 195.7625,938.8125 Q195.7625,940.9063 196.45,941.9844 Q197.1375,943.0469 198.4813,943.0469 Q199.1063,943.0469 199.7,942.7813 Q200.2938,942.5 200.9188,941.9219 L200.9188,944.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="52" x="218.45" y="943.8467">Planner</text><line style="stroke:#181818;stroke-width:0.5;" x1="95.7" x2="360.7" y1="955" y2="955"/><ellipse cx="105.7" cy="968.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="145" x="114.7" y="971.9951">workouts : Workout[]</text><ellipse cx="105.7" cy="984.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="70" x="114.7" y="988.292">count : int</text><ellipse cx="105.7" cy="1001.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="79" x="114.7" y="1004.5889">next_id : int</text><ellipse cx="105.7" cy="1017.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="114.7" y="1020.8857">file_path : string</text><ellipse cx="105.7" cy="1033.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="120" x="114.7" y="1037.1826">is_modified : bool</text><line style="stroke:#181818;stroke-width:0.5;" x1="95.7" x2="360.7" y1="1044.4844" y2="1044.4844"/><ellipse cx="105.7" cy="1058.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106" x="114.7" y="1061.4795">load(self) : bool</text><ellipse cx="105.7" cy="1074.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="114.7" y="1077.7764">save(self) : bool</text><ellipse cx="105.7" cy="1090.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="185" x="114.7" y="1094.0732">add_workout(workout) : int</text><ellipse cx="105.7" cy="1107.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="180" x="114.7" y="1110.3701">remove_workout(id) : bool</text><ellipse cx="105.7" cy="1123.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="241" x="114.7" y="1126.667">update_workout(id, workout) : bool</text><ellipse cx="105.7" cy="1139.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="215" x="114.7" y="1142.9639">get_logged_workouts(self) : list</text><ellipse cx="105.7" cy="1155.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="241" x="114.7" y="1159.2607">get_non_logged_workout(self) : list</text><ellipse cx="105.7" cy="1172.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="158" x="114.7" y="1175.5576">get_by_id(id) : Workout</text></g><!--MD5=[463c12544fc85af6f1e0c051447fcb90]
+class Tracking--><g id="elem_Tracking"><rect codeLine="18" fill="#F1F1F1" height="618.3906" id="Tracking" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="238" x="124.2" y="245"/><ellipse cx="209.45" cy="261" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M212.4188,266.6406 Q211.8406,266.9375 211.2,267.0781 Q210.5594,267.2344 209.8563,267.2344 Q207.3563,267.2344 206.0281,265.5938 Q204.7156,263.9375 204.7156,260.8125 Q204.7156,257.6875 206.0281,256.0313 Q207.3563,254.375 209.8563,254.375 Q210.5594,254.375 211.2,254.5313 Q211.8563,254.6875 212.4188,254.9844 L212.4188,257.7031 Q211.7938,257.125 211.2,256.8594 Q210.6063,256.5781 209.9813,256.5781 Q208.6375,256.5781 207.95,257.6563 Q207.2625,258.7188 207.2625,260.8125 Q207.2625,262.9063 207.95,263.9844 Q208.6375,265.0469 209.9813,265.0469 Q210.6063,265.0469 211.2,264.7813 Q211.7938,264.5 212.4188,263.9219 L212.4188,266.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="59" x="229.95" y="265.8467">Tracking</text><line style="stroke:#181818;stroke-width:0.5;" x1="125.2" x2="361.2" y1="277" y2="277"/><ellipse cx="135.2" cy="290.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="210" x="144.2" y="293.9951">workouts_complete_week : int</text><ellipse cx="135.2" cy="306.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="212" x="144.2" y="310.292">workouts_complete_comp : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="326.5889"> </text><ellipse cx="135.2" cy="339.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="185" x="144.2" y="342.8857">sets_completed_week : int</text><ellipse cx="135.2" cy="355.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="187" x="144.2" y="359.1826">sets_completed_comp : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="375.4795"> </text><ellipse cx="135.2" cy="388.4297" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="186" x="144.2" y="391.7764">reps_completed_week : int</text><ellipse cx="135.2" cy="404.7266" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="188" x="144.2" y="408.0732">reps_completed_comp : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="424.3701"> </text><ellipse cx="135.2" cy="437.3203" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="193" x="144.2" y="440.667">sets_upper_body_week : int</text><ellipse cx="135.2" cy="453.6172" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="189" x="144.2" y="456.9639">sets_lower_body_week : int</text><ellipse cx="135.2" cy="469.9141" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="142" x="144.2" y="473.2607">sets_core_week : int</text><ellipse cx="135.2" cy="486.2109" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="145" x="144.2" y="489.5576">sets_arms_week : int</text><ellipse cx="135.2" cy="502.5078" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="153" x="144.2" y="505.8545">sets_cardio_week : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="522.1514"> </text><ellipse cx="135.2" cy="535.1016" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="194" x="144.2" y="538.4482">reps_upper_body_week : int</text><ellipse cx="135.2" cy="551.3984" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="190" x="144.2" y="554.7451">reps_lower_body_week : int</text><ellipse cx="135.2" cy="567.6953" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="144.2" y="571.042">reps_core_week : int</text><ellipse cx="135.2" cy="583.9922" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="146" x="144.2" y="587.3389">reps_arms_week : int</text><ellipse cx="135.2" cy="600.2891" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="154" x="144.2" y="603.6357">reps_cardio_week : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="619.9326"> </text><ellipse cx="135.2" cy="632.8828" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="195" x="144.2" y="636.2295">sets_upper_body_comp : int</text><ellipse cx="135.2" cy="649.1797" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="191" x="144.2" y="652.5264">sets_lower_body_comp : int</text><ellipse cx="135.2" cy="665.4766" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="144" x="144.2" y="668.8232">sets_core_comp : int</text><ellipse cx="135.2" cy="681.7734" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="147" x="144.2" y="685.1201">sets_arms_comp : int</text><ellipse cx="135.2" cy="698.0703" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="155" x="144.2" y="701.417">sets_cardio_comp : int</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4" x="144.2" y="717.7139"> </text><ellipse cx="135.2" cy="730.6641" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="196" x="144.2" y="734.0107">reps_upper_body_comp : int</text><ellipse cx="135.2" cy="746.9609" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="192" x="144.2" y="750.3076">reps_lower_body_comp : int</text><ellipse cx="135.2" cy="763.2578" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="144.2" y="766.6045">reps_core_week : int</text><ellipse cx="135.2" cy="779.5547" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="148" x="144.2" y="782.9014">reps_arms_comp : int</text><ellipse cx="135.2" cy="795.8516" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="165" x="144.2" y="799.1982">reps_cardipo_comp : int</text><line style="stroke:#181818;stroke-width:0.5;" x1="125.2" x2="361.2" y1="806.5" y2="806.5"/><ellipse cx="135.2" cy="820.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="206" x="144.2" y="823.4951">reset_weekly_stats(self) : void</text><ellipse cx="135.2" cy="836.4453" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="210" x="144.2" y="839.792">reset_all_time_stats(self) : void</text><ellipse cx="135.2" cy="852.7422" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="174" x="144.2" y="856.0889">calc(self, workouts) : void</text></g><!--MD5=[b582e6ce3c86f1934c1c2f1f310142ca]
+class Catalog--><g id="elem_Catalog"><rect codeLine="57" fill="#F1F1F1" height="276.1563" id="Catalog" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="274" x="184.2" y="1243"/><ellipse cx="290.95" cy="1259" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M293.9188,1264.6406 Q293.3406,1264.9375 292.7,1265.0781 Q292.0594,1265.2344 291.3563,1265.2344 Q288.8563,1265.2344 287.5281,1263.5938 Q286.2156,1261.9375 286.2156,1258.8125 Q286.2156,1255.6875 287.5281,1254.0313 Q288.8563,1252.375 291.3563,1252.375 Q292.0594,1252.375 292.7,1252.5313 Q293.3563,1252.6875 293.9188,1252.9844 L293.9188,1255.7031 Q293.2938,1255.125 292.7,1254.8594 Q292.1063,1254.5781 291.4813,1254.5781 Q290.1375,1254.5781 289.45,1255.6563 Q288.7625,1256.7188 288.7625,1258.8125 Q288.7625,1260.9063 289.45,1261.9844 Q290.1375,1263.0469 291.4813,1263.0469 Q292.1063,1263.0469 292.7,1262.7813 Q293.2938,1262.5 293.9188,1261.9219 L293.9188,1264.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="52" x="311.45" y="1263.8467">Catalog</text><line style="stroke:#181818;stroke-width:0.5;" x1="185.2" x2="457.2" y1="1275" y2="1275"/><ellipse cx="195.2" cy="1288.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="133" x="204.2" y="1291.9951">total_exercises : int</text><ellipse cx="195.2" cy="1304.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="222" x="204.2" y="1308.292">static_exercises : raw_exercise[]</text><ellipse cx="195.2" cy="1321.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="114" x="204.2" y="1324.5889">static_count : int</text><ellipse cx="195.2" cy="1337.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="237" x="204.2" y="1340.8857">custom_exercises : raw_exercise[]</text><ellipse cx="195.2" cy="1353.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="129" x="204.2" y="1357.1826">custom_count : int</text><ellipse cx="195.2" cy="1370.1328" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="204.2" y="1373.4795">file_path : string</text><line style="stroke:#181818;stroke-width:0.5;" x1="185.2" x2="457.2" y1="1380.7813" y2="1380.7813"/><ellipse cx="195.2" cy="1394.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="126" x="204.2" y="1397.7764">load_static() : bool</text><ellipse cx="195.2" cy="1410.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="141" x="204.2" y="1414.0732">load_custom() : bool</text><ellipse cx="195.2" cy="1427.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="221" x="204.2" y="1430.3701">create_custom_exercise() : bool</text><ellipse cx="195.2" cy="1443.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="144" x="204.2" y="1446.667">save_custom() : bool</text><ellipse cx="195.2" cy="1459.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="203" x="204.2" y="1462.9639">edit_custom_exercise() : bool</text><ellipse cx="195.2" cy="1475.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="221" x="204.2" y="1479.2607">delete_custom_exercise() : bool</text><ellipse cx="195.2" cy="1492.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="248" x="204.2" y="1495.5576">generate_workout() : raw_exercise[]</text><ellipse cx="195.2" cy="1508.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="204.2" y="1511.8545">clear_custom() : void</text></g><!--MD5=[3fd616f346a44cd59a91eb10b19e157c]
+class User--><g id="elem_User"><rect codeLine="75" fill="#F1F1F1" height="178.375" id="User" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="293" x="96.7" y="7"/><ellipse cx="222.95" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M225.9188,28.6406 Q225.3406,28.9375 224.7,29.0781 Q224.0594,29.2344 223.3563,29.2344 Q220.8563,29.2344 219.5281,27.5938 Q218.2156,25.9375 218.2156,22.8125 Q218.2156,19.6875 219.5281,18.0313 Q220.8563,16.375 223.3563,16.375 Q224.0594,16.375 224.7,16.5313 Q225.3563,16.6875 225.9188,16.9844 L225.9188,19.7031 Q225.2938,19.125 224.7,18.8594 Q224.1063,18.5781 223.4813,18.5781 Q222.1375,18.5781 221.45,19.6563 Q220.7625,20.7188 220.7625,22.8125 Q220.7625,24.9063 221.45,25.9844 Q222.1375,27.0469 223.4813,27.0469 Q224.1063,27.0469 224.7,26.7813 Q225.2938,26.5 225.9188,25.9219 L225.9188,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="32" x="243.45" y="27.8467">User</text><line style="stroke:#181818;stroke-width:0.5;" x1="97.7" x2="388.7" y1="39" y2="39"/><ellipse cx="107.7" cy="52.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="92" x="116.7" y="55.9951">name : String</text><ellipse cx="107.7" cy="68.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="123" x="116.7" y="72.292">username : String</text><ellipse cx="107.7" cy="85.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="82" x="116.7" y="88.5889">goal : String</text><line style="stroke:#181818;stroke-width:0.5;" x1="97.7" x2="388.7" y1="95.8906" y2="95.8906"/><ellipse cx="107.7" cy="109.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="231" x="116.7" y="112.8857">create_profile(profile : User) : void</text><ellipse cx="107.7" cy="125.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="249" x="116.7" y="129.1826">edit_profile(username : String) : void</text><ellipse cx="107.7" cy="142.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="267" x="116.7" y="145.4795">delete_profile(username : String) : void</text><ellipse cx="107.7" cy="158.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="207" x="116.7" y="161.7764">load(username : String) : User</text><ellipse cx="107.7" cy="174.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="206" x="116.7" y="178.0732">save(username : String) : void</text></g><!--MD5=[94ad65d65e6e810c3612c378ebcb8ff4]
+link Tracking to Planner--><g id="link_Tracking_Planner"><path codeLine="93" d="M233.9,863.04 C233.33,881.82 232.78,900.12 232.26,917.47 " fill="none" id="Tracking-to-Planner" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#181818" points="232.09,922.82,236.3715,913.9505,232.2475,917.8225,228.3755,913.6985,232.09,922.82" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[a8ff5ffa2f1b0370569313abb2dc098e]
+reverse link User to Catalog--><g id="link_User_Catalog"><path codeLine="94" d="M351.06,195.55 C362.49,210.94 372.4,227.56 379.2,245 C530.57,633.44 438.68,770.38 379.2,1183 C376.37,1202.58 372.05,1222.94 367,1242.8 " fill="none" id="User-backto-Catalog" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="342.92,185.1,343.4448,192.292,350.2855,194.5736,349.7606,187.3817,342.92,185.1" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[61673f0e27c8c62f98ff53aa381cae71]
+reverse link User to Planner--><g id="link_User_Planner"><path codeLine="95" d="M134.55,195.46 C123.04,210.87 113.05,227.52 106.2,245 C6,500.74 28.55,599.54 106.2,863 C112.21,883.42 121.2,903.71 131.61,923 " fill="none" id="User-backto-Planner" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="142.75,185,135.9009,187.2559,135.349,194.4459,142.1981,192.19,142.75,185" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[41e9c5a0512f825b7ea6818eff1a317d]
+reverse link User to Tracking--><g id="link_User_Tracking"><path codeLine="96" d="M243.2,198.33 C243.2,212.97 243.2,228.63 243.2,244.91 " fill="none" id="User-backto-Tracking" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="243.2,185.19,239.2,191.19,243.2,197.19,247.2,191.19,243.2,185.19" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[38d11ea41b605df22f55e7e98496d146]
+link Planner to Catalog--><g id="link_Planner_Catalog"><path codeLine="97" d="M265.09,1183.31 C270.18,1201.19 275.44,1219.63 280.61,1237.72 " fill="none" id="Planner-to-Catalog" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#181818" points="282.06,1242.81,283.4413,1233.0585,280.6902,1238.0013,275.7473,1235.2502,282.06,1242.81" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[860451119c451428be4a38283116257f]
+@startuml
+class Planner { 
+    +workouts : Workout[] 
+    +count : int 
+    +next_id : int 
+    +file_path : string 
+    +is_modified : bool 
+
+    +load(self) : bool 
+    +save(self) : bool 
+    +add_workout(workout) : int 
+    +remove_workout(id) : bool 
+    +update_workout(id, workout) : bool 
+    +get_logged_workouts(self) : list 
+    +get_non_logged_workout(self) : list 
+    +get_by_id(id) : Workout 
+}
+
+class Tracking {
+    +workouts_complete_week : int
+    +workouts_complete_comp : int
+
+    +sets_completed_week : int
+    +sets_completed_comp : int
+
+    +reps_completed_week : int
+    +reps_completed_comp : int
+
+    +sets_upper_body_week : int
+    +sets_lower_body_week : int
+    +sets_core_week : int
+    +sets_arms_week : int
+    +sets_cardio_week : int
+
+    +reps_upper_body_week : int
+    +reps_lower_body_week : int
+    +reps_core_week : int
+    +reps_arms_week : int
+    +reps_cardio_week : int
+
+    +sets_upper_body_comp : int
+    +sets_lower_body_comp : int
+    +sets_core_comp : int
+    +sets_arms_comp : int
+    +sets_cardio_comp : int
+
+    +reps_upper_body_comp : int
+    +reps_lower_body_comp : int
+    +reps_core_week : int 
+    +reps_arms_comp : int
+    +reps_cardipo_comp : int
+
+    +reset_weekly_stats(self) : void
+    +reset_all_time_stats(self) : void
+    +calc(self, workouts) : void
+}
+
+class Catalog { 
+  {field} +total_exercises : int 
+  {field} +static_exercises : raw_exercise[] 
+  {field} +static_count : int 
+  {field} +custom_exercises : raw_exercise[] 
+  {field} +custom_count : int 
+  {field} +file_path : string 
+
+  {method} +load_static() : bool 
+  {method} +load_custom() : bool 
+  {method} +create_custom_exercise() : bool 
+  {method} +save_custom() : bool 
+  {method} +edit_custom_exercise() : bool 
+  {method} +delete_custom_exercise() : bool 
+  {method} +generate_workout() : raw_exercise[] 
+  {method} +clear_custom() : void 
+} 
+
+class User { 
+    '==================== 
+    ' Attributes 
+    '==================== 
+    + name : String 
+    + username : String 
+    + goal : String 
+
+    '==================== 
+    ' Methods 
+    '==================== 
+    + create_profile(profile : User) : void 
+    + edit_profile(username : String) : void 
+    + delete_profile(username : String) : void 
+    + load(username : String) : User 
+    + save(username : String) : void 
+} 
+
+Tracking ..> Planner
+User *- - Catalog
+User *- - Planner
+User *- - Tracking
+Planner ..> Catalog
+@enduml
+
+@startuml
+class Planner { 
+    +workouts : Workout[] 
+    +count : int 
+    +next_id : int 
+    +file_path : string 
+    +is_modified : bool 
+
+    +load(self) : bool 
+    +save(self) : bool 
+    +add_workout(workout) : int 
+    +remove_workout(id) : bool 
+    +update_workout(id, workout) : bool 
+    +get_logged_workouts(self) : list 
+    +get_non_logged_workout(self) : list 
+    +get_by_id(id) : Workout 
+}
+
+class Tracking {
+    +workouts_complete_week : int
+    +workouts_complete_comp : int
+
+    +sets_completed_week : int
+    +sets_completed_comp : int
+
+    +reps_completed_week : int
+    +reps_completed_comp : int
+
+    +sets_upper_body_week : int
+    +sets_lower_body_week : int
+    +sets_core_week : int
+    +sets_arms_week : int
+    +sets_cardio_week : int
+
+    +reps_upper_body_week : int
+    +reps_lower_body_week : int
+    +reps_core_week : int
+    +reps_arms_week : int
+    +reps_cardio_week : int
+
+    +sets_upper_body_comp : int
+    +sets_lower_body_comp : int
+    +sets_core_comp : int
+    +sets_arms_comp : int
+    +sets_cardio_comp : int
+
+    +reps_upper_body_comp : int
+    +reps_lower_body_comp : int
+    +reps_core_week : int 
+    +reps_arms_comp : int
+    +reps_cardipo_comp : int
+
+    +reset_weekly_stats(self) : void
+    +reset_all_time_stats(self) : void
+    +calc(self, workouts) : void
+}
+
+class Catalog { 
+  {field} +total_exercises : int 
+  {field} +static_exercises : raw_exercise[] 
+  {field} +static_count : int 
+  {field} +custom_exercises : raw_exercise[] 
+  {field} +custom_count : int 
+  {field} +file_path : string 
+
+  {method} +load_static() : bool 
+  {method} +load_custom() : bool 
+  {method} +create_custom_exercise() : bool 
+  {method} +save_custom() : bool 
+  {method} +edit_custom_exercise() : bool 
+  {method} +delete_custom_exercise() : bool 
+  {method} +generate_workout() : raw_exercise[] 
+  {method} +clear_custom() : void 
+} 
+
+class User { 
+    + name : String 
+    + username : String 
+    + goal : String 
+
+    + create_profile(profile : User) : void 
+    + edit_profile(username : String) : void 
+    + delete_profile(username : String) : void 
+    + load(username : String) : User 
+    + save(username : String) : void 
+} 
+
+Tracking ..> Planner
+User *- - Catalog
+User *- - Planner
+User *- - Tracking
+Planner ..> Catalog
+@enduml
+
+PlantUML version 1.2022.7(Mon Aug 22 17:01:30 UTC 2022)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

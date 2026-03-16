@@ -102,11 +102,20 @@ class Catalog:
         
         return exercise
 
-    # FUNCTION: edit_custom_exercise will edit a premade exercise
+    # FUNCTION: edit_custom_exercise will edit a made exercise
     # PARAMETER: takes the catalog object, along with the new tags, & desc
-    def edit_custom_exercise(self, name, tags, desc):   
+    def edit_custom_exercise(self, name, new_name, tags, desc):   
         # get exercise object
         exercise = self.custom_getter(name)
+        if not exercise:
+            return False
+        
+        if new_name != '' and new_name.lower() != name.lower():
+            for e in self.custom_exercises:
+                if e.name.lower() == new_name.lower():
+                    return False 
+            exercise.name = new_name
+        
         
         # update info in list
         flat_tags = [t for sub in tags for t in (sub if isinstance(sub, list) else [sub])]        
@@ -133,4 +142,25 @@ class Catalog:
     
         # save to JSON, passing error from save if needed
         return self.save_custom()
+
+
+    def generate_workout(self, tags, length):
+        possible_exercises = []
+        for e in self.custom_exercises + self.static_exercises:
+            if any(t in e.tags for t in tags):
+                possible_exercises.append(e)
+        
+        gen_workout = []
+        while len(gen_workout) < length:
+            if not possible_exercises:
+                break
+            rand = random.randrange(len(possible_exercises))
+            gen_workout.append(possible_exercises[rand])
+            possible_exercises.pop(rand)
+
+        return gen_workout
+    def clear_custom(self):
+        self.custom_exercises = []
+        self.custom_count = 0
+        self.file_path = './data/default/dynamic.json'
     

@@ -1,5 +1,6 @@
 {
   "next_id": 7,
+  "next_logged_id": 8,
   "count": 6,
   "workouts": [
     {
@@ -58,7 +59,29 @@
               "sets_completed": 2,
               "reps_completed": 20
             }
-          ]
+          ],
+          "logged_id": 1
+        },
+        {
+          "date": "2026-03-10",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets_completed": 2,
+              "reps_completed": 4
+            },
+            {
+              "name": "Pull-ups",
+              "sets_completed": 2,
+              "reps_completed": 2
+            },
+            {
+              "name": "Test",
+              "sets_completed": 2,
+              "reps_completed": 2
+            }
+          ],
+          "logged_id": 6
         }
       ]
     },
@@ -91,7 +114,8 @@
               "sets_completed": 3,
               "reps_completed": 8
             }
-          ]
+          ],
+          "logged_id": 2
         },
         {
           "date": "2026-02-20",
@@ -101,27 +125,19 @@
               "sets_completed": 5,
               "reps_completed": 8
             }
-          ]
-        },
-        {
-          "date": "2026-02-20",
-          "exercises": [
-            {
-              "name": "Squats",
-              "sets_completed": 4,
-              "reps_completed": 6
-            }
-          ]
+          ],
+          "logged_id": 3
         },
         {
           "date": "2026-03-09",
           "exercises": [
             {
               "name": "Squats",
-              "sets_completed": 5,
+              "sets_completed": 3,
               "reps_completed": 5
             }
-          ]
+          ],
+          "logged_id": 5
         }
       ]
     },

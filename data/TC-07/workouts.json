@@ -1,0 +1,84 @@
+{
+  "next_id": 2,
+  "next_logged_id": 3,
+  "count": 1,
+  "workouts": [
+    {
+      "name": "TC-07 Workout Data",
+      "id": 1,
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "tags": [
+            "Chest"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Pull-ups",
+          "tags": [
+            "Arms"
+          ],
+          "sets": null,
+          "reps": null
+        },
+        {
+          "name": "Test",
+          "tags": [
+            "Chest",
+            "Legs"
+          ],
+          "sets": null,
+          "reps": null
+        }
+      ],
+      "schedule": null,
+      "notification": null,
+      "logged_workouts": [
+        {
+          "date": "2026-03-15",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets_completed": 4,
+              "reps_completed": 15
+            },
+            {
+              "name": "Pull-ups",
+              "sets_completed": 3,
+              "reps_completed": 13
+            },
+            {
+              "name": "Test",
+              "sets_completed": 2,
+              "reps_completed": 20
+            }
+          ],
+          "logged_id": 1
+        },
+        {
+          "date": "2026-02-20",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets_completed": 4,
+              "reps_completed": 15
+            },
+            {
+              "name": "Pull-ups",
+              "sets_completed": 3,
+              "reps_completed": 13
+            },
+            {
+              "name": "Test",
+              "sets_completed": 2,
+              "reps_completed": 20
+            }
+          ],
+          "logged_id": 2
+        }
+      ]
+    }
+  ]
+}
